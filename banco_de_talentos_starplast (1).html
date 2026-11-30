@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="h-full bg-slate-50">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banco de Talentos STARPLAST - Carreiras & Gestão de Pessoas I.A.</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        starplast: {
+                            navy: '#092f57',
+                            blue: '#005696',
+                            accent: '#0284c7',
+                            light: '#f0f7fc',
+                            dark: '#051b33',
+                            gray: '#64748b'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- Chart.js for HR Analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* Custom Scrollbars & Animations */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #092f57;
+        }
+        
+        .pulse-ai {
+            animation: pulse-glow 2s infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 15px rgba(2, 132, 199, 0.3); }
+            50% { box-shadow: 0 0 25px rgba(2, 132, 199, 0.7); }
+        }
+
+        .pdf-page-sim {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+            background-image: linear-gradient(to bottom, #ffffff, #fdfdfd);
+        }
+
+        .chat-bubble-ai {
+            border-bottom-left-radius: 2px;
+        }
+        .chat-bubble-user {
+            border-bottom-right-radius: 2px;
+        }
+    </style>
+</head>
+<body class="h-full font-sans text-slate-800 antialiased flex flex-col bg-slate-50">
+
+    <!-- Top Bar Brand Notice -->
+    <div class="bg-starplast-navy text-white text-xs py-1.5 px-4 flex justify-between items-center border-b border-slate-700">
+        <div class="flex items-center space-x-4">
+            <span class="flex items-center gap-1.5 font-medium"><i class="fa-solid fa-award text-sky-400"></i> Certificação ISO 9001:2015</span>
+            <span class="hidden md:inline text-slate-400">|</span>
+            <span class="hidden md:inline text-slate-300"><i class="fa-solid fa-industry text-slate-400 mr-1"></i> Líder em Soluções Industriais & Peças Técnicas</span>
+        </div>
+        <div class="flex items-center space-x-3 text-slate-300">
+            <a href="https://starplast.com.br" target="_blank" class="hover:text-white transition flex items-center gap-1 text-xs">
+                <span>Site Oficial Starplast</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Starplast -->
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('portal')">
+                    <div class="bg-starplast-navy text-white p-2.5 rounded-lg flex items-center justify-center font-bold text-xl tracking-wider shadow-md">
+                        <i class="fa-solid fa-star text-sky-400 text-2xl mr-1"></i>
+                        <span>STAR<span class="text-sky-400 font-normal">PLAST</span></span>
+                    </div>
+                    <div class="hidden sm:block border-l border-slate-300 pl-3">
+                        <span class="block text-xs font-extrabold uppercase tracking-widest text-starplast-navy">Banco de Talentos</span>
+                        <span class="block text-[11px] text-slate-500 font-medium">Portal de Carreira & RH I.A.</span>
+                    </div>
+                </div>
+
+                <!-- Nav Buttons / View Switcher -->
+                <div class="flex items-center space-x-2 sm:space-x-4">
+                    <button id="btn-view-portal" onclick="switchView('portal')" class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200">
+                        <i class="fa-solid fa-briefcase text-starplast-navy"></i>
+                        <span>Portal de Vagas</span>
+                    </button>
+
+                    <button id="btn-view-hr" onclick="switchView('hr')" class="px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-starplast-navy text-white hover:bg-starplast-dark shadow-sm">
+                        <i class="fa-solid fa-user-gear text-sky-400"></i>
+                        <span>Painel RH & Chatbot</span>
+                        <span class="bg-sky-500 text-white text-[10px] px-1.5 py-0.5 rounded-full uppercase font-bold">Gestão</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Notification Toast Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- MAIN CONTAINER -->
+    <main class="flex-grow">
+        
+        <!-- ========================================================================= -->
+        <!-- VIEW 1: PORTAL DO CANDIDATO (PUBLIC JOBS PAGE)                            -->
+        <!-- ========================================================================= -->
+        <section id="view-portal" class="block">
+            <!-- Hero Banner Starplast Style -->
+            <div class="bg-gradient-to-r from-starplast-navy via-slate-900 to-starplast-blue text-white py-14 px-4 relative overflow-hidden">
+                <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:16px_16px]"></div>
+                <div class="max-w-7xl mx-auto relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
+                    <div class="max-w-2xl">
+                        <div class="inline-flex items-center gap-2 bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs px-3 py-1 rounded-full mb-4 font-semibold uppercase tracking-wider">
+                            <i class="fa-solid fa-database text-sky-400"></i> Triagem Automatizada via Banco de Dados
+                        </div>
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight mb-4">
+                            Construa o Futuro da Indústria na <span class="text-sky-400">STARPLAST</span>
+                        </h1>
+                        <p class="text-slate-300 text-base sm:text-lg mb-6 leading-relaxed">
+                            Buscamos talentos apaixonados por inovação, qualidade ISO 9001 e alta tecnologia na transformação de polímeros e engenharia industrial. Envie seu currículo e seja avaliado em tempo real pelo nosso Chatbot integrado ao Banco de Dados de Carreiras!
+                        </p>
+                        <div class="flex flex-wrap gap-4 text-xs font-medium text-slate-300">
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-md"><i class="fa-solid fa-check text-sky-400"></i> Leitura de PDF/Doc Instantânea</span>
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-md"><i class="fa-solid fa-check text-sky-400"></i> Cruzamento com Banco de Competências</span>
+                            <span class="flex items-center gap-1.5 bg-white/10 px-3 py-1.5 rounded-md"><i class="fa-solid fa-check text-sky-400"></i> Oportunidades Operacionais e Técnicas</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Candidate Quick Application Box -->
+                    <div class="w-full md:w-auto bg-white rounded-2xl p-6 text-slate-800 shadow-2xl border border-slate-100 max-w-md">
+                        <h3 class="text-lg font-bold text-starplast-navy mb-2 flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up text-starplast-accent"></i> Envie seu Currículo
+                        </h3>
+                        <p class="text-xs text-slate-500 mb-4">Nosso Chatbot indexa seus dados no banco e cruza com as melhores vagas.</p>
+                        
+                        <form id="candidate-quick-form" onsubmit="handleCandidateSubmit(event)" class="space-y-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
+                                <input type="text" id="cand-name" required placeholder="Ex: Roberto Carlos Silva" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-accent focus:outline-none">
+                            </div>
+                            
+                            <div class="grid grid-cols-2 gap-2">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
+                                    <input type="email" id="cand-email" required placeholder="seuemail@exemplo.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-accent focus:outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp *</label>
+                                    <input type="tel" id="cand-phone" required placeholder="(11) 99999-9999" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-accent focus:outline-none">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Vaga de Interesse *</label>
+                                <select id="cand-role" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-accent focus:outline-none bg-white">
+                                    <option value="">Selecione uma vaga...</option>
+                                    <option value="Engenheiro de Processos Plásticos">Engenheiro de Processos Plásticos</option>
+                                    <option value="Supervisor de Qualidade (ISO 9001)">Supervisor de Qualidade (ISO 9001)</option>
+                                    <option value="Operador de Injeção & Molde">Operador de Injeção & Molde</option>
+                                    <option value="Técnico de Manutenção Mecatrônica">Técnico de Manutenção Mecatrônica</option>
+                                    <option value="Analista de Logística e PCP">Analista de Logística e PCP</option>
+                                    <option value="Banco de Talentos Geral">Banco de Talentos Geral</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">Anexar Currículo (PDF, DOC, TXT) *</label>
+                                <div class="border-2 border-dashed border-slate-300 hover:border-starplast-accent rounded-lg p-3 text-center cursor-pointer transition bg-slate-50 relative">
+                                    <input type="file" id="cand-file" accept=".pdf,.doc,.docx,.txt" required class="absolute inset-0 opacity-0 cursor-pointer w-full h-full" onchange="updateFileName(this)">
+                                    <i class="fa-solid fa-file-pdf text-2xl text-slate-400 mb-1 block" id="file-icon"></i>
+                                    <span id="file-label-text" class="text-xs text-slate-600 block font-medium">Clique ou arraste seu arquivo aqui</span>
+                                    <span class="text-[10px] text-slate-400 block mt-0.5">PDF até 10MB (O Leitor I.A. fará OCR automático)</span>
+                                </div>
+                            </div>
+
+                            <button type="submit" id="btn-submit-candidate" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-2.5 rounded-lg text-sm transition shadow-md flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Cadastrar e Avaliar no Banco</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Job Listings & Company Info -->
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 gap-4 border-b border-slate-200 pb-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-starplast-navy">Vagas em Destaque - Starplast</h2>
+                        <p class="text-sm text-slate-500">Confira as posições abertas em nossas unidades industriais.</p>
+                    </div>
+                    <!-- Filter search for jobs -->
+                    <div class="w-full md:w-72 relative">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3 top-3 text-slate-400 text-sm"></i>
+                        <input type="text" id="job-search-input" onkeyup="filterPublicJobs()" placeholder="Buscar vaga ou setor..." class="w-full pl-9 pr-3 py-2 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-starplast-accent">
+                    </div>
+                </div>
+
+                <!-- Job Cards Grid -->
+                <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Cards rendered via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================================= -->
+        <!-- VIEW 2: PAINEL RH & GESTÃO COM CHATBOT                                    -->
+        <!-- ========================================================================= -->
+        <section id="view-hr" class="hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+                
+                <!-- Dashboard Top Metrics Header -->
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-2xl font-bold text-starplast-navy">Painel de Gestão de Talentos Starplast</h1>
+                            <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-semibold border border-emerald-200 flex items-center gap-1">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Chatbot Conectado
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 mt-1">Avaliação de eficiência de currículos via banco de dados estruturado e consulta rápida para o RH.</p>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button onclick="openExternalResumeModal()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold rounded-lg transition flex items-center gap-1.5 border border-slate-300">
+                            <i class="fa-solid fa-file-circle-plus text-starplast-navy"></i> Testar Leitor de PDF
+                        </button>
+                        <button onclick="toggleAiAssistantDrawer()" class="px-4 py-2 bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-2 shadow-sm pulse-ai">
+                            <i class="fa-solid fa-comments text-sm"></i>
+                            <span>Abrir Chatbot RH</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-medium text-slate-500">Candidatos Cadastrados</span>
+                            <div class="p-2 bg-blue-50 text-starplast-navy rounded-lg"><i class="fa-solid fa-users text-sm"></i></div>
+                        </div>
+                        <div id="kpi-total" class="text-2xl font-extrabold text-slate-800">0</div>
+                        <span class="text-[11px] text-emerald-600 font-medium"><i class="fa-solid fa-arrow-up text-[10px]"></i> Atualizado em tempo real</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-medium text-slate-500">Avaliados no Banco</span>
+                            <div class="p-2 bg-sky-50 text-sky-600 rounded-lg"><i class="fa-solid fa-database text-sm"></i></div>
+                        </div>
+                        <div id="kpi-analyzed" class="text-2xl font-extrabold text-slate-800">0</div>
+                        <span class="text-[11px] text-sky-600 font-medium">100% com OCR e Scoring</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-medium text-slate-500">Aderência Alta (&gt;80%)</span>
+                            <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fa-solid fa-star text-sm"></i></div>
+                        </div>
+                        <div id="kpi-high-fit" class="text-2xl font-extrabold text-emerald-600">0</div>
+                        <span class="text-[11px] text-slate-500 font-medium">Perfis recomendados</span>
+                    </div>
+
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-xs font-medium text-slate-500">Score Médio Banco</span>
+                            <div class="p-2 bg-purple-50 text-purple-600 rounded-lg"><i class="fa-solid fa-chart-line text-sm"></i></div>
+                        </div>
+                        <div id="kpi-avg-score" class="text-2xl font-extrabold text-slate-800">0%</div>
+                        <span class="text-[11px] text-slate-500 font-medium">Qualificação geral</span>
+                    </div>
+                </div>
+
+                <!-- Main HR Table & Filters -->
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+                    <div class="p-5 border-b border-slate-200 bg-slate-50/50 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                        <div>
+                            <h3 class="text-base font-bold text-starplast-navy flex items-center gap-2">
+                                <i class="fa-solid fa-list-check text-sky-600"></i> Banco de Currículos & Avaliações do Chatbot
+                            </h3>
+                            <p class="text-xs text-slate-500">Clique em um candidato para inspecionar o arquivo anexado, avaliação do banco de dados e comentários de RH.</p>
+                        </div>
+
+                        <!-- Filters -->
+                        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                            <input type="text" id="hr-search-input" onkeyup="renderCandidatesTable()" placeholder="Buscar por nome, habilidade..." class="px-3 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-starplast-accent w-full sm:w-48">
+                            
+                            <select id="hr-filter-role" onchange="renderCandidatesTable()" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-starplast-accent bg-white">
+                                <option value="">Todas as Vagas</option>
+                                <option value="Engenheiro de Processos Plásticos">Engenharia de Processos</option>
+                                <option value="Supervisor de Qualidade (ISO 9001)">Qualidade ISO</option>
+                                <option value="Operador de Injeção & Molde">Operador Injeção</option>
+                                <option value="Técnico de Manutenção Mecatrônica">Manutenção Mecatrônica</option>
+                                <option value="Analista de Logística e PCP">Logística / PCP</option>
+                            </select>
+
+                            <select id="hr-filter-fit" onchange="renderCandidatesTable()" class="px-2.5 py-1.5 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-starplast-accent bg-white">
+                                <option value="">Todos os Scores</option>
+                                <option value="high">Eficiência Alta (&ge; 80%)</option>
+                                <option value="medium">Eficiência Média (60% - 79%)</option>
+                                <option value="low">Eficiência Baixa (&lt; 60%)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Candidates Table -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 font-bold uppercase tracking-wider border-b border-slate-200">
+                                    <th class="py-3 px-4">Candidato</th>
+                                    <th class="py-3 px-4">Vaga Pretendida</th>
+                                    <th class="py-3 px-4">Eficiência (Banco)</th>
+                                    <th class="py-3 px-4">Arquivo Anexado</th>
+                                    <th class="py-3 px-4">Status no Processo</th>
+                                    <th class="py-3 px-4 text-right">Ações RH</th>
+                                </tr>
+                            </thead>
+                            <tbody id="candidates-table-body" class="divide-y divide-slate-200 bg-white">
+                                <!-- Dynamic rows via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ========================================================================= -->
+    <!-- CHATBOT RH & GESTÃO DRAWER                                                -->
+    <!-- ========================================================================= -->
+    <div id="ai-assistant-drawer" class="fixed inset-y-0 right-0 w-full sm:w-[450px] bg-white shadow-2xl z-50 transform translate-x-full transition-transform duration-300 flex flex-col border-l border-slate-200">
+        <!-- Assistant Drawer Header -->
+        <div class="bg-starplast-navy text-white p-4 flex items-center justify-between border-b border-slate-700">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-full bg-sky-500/20 border border-sky-400 flex items-center justify-center text-sky-400 text-lg">
+                    <i class="fa-solid fa-comment-dots"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sm leading-tight">Chatbot de Triagem STARPLAST</h3>
+                    <p class="text-[11px] text-sky-300 flex items-center gap-1">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> Conectado ao Banco de Dados
+                    </p>
+                </div>
+            </div>
+            <button onclick="toggleAiAssistantDrawer()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Assistant Chat Messages Area -->
+        <div id="ai-chat-messages" class="flex-grow p-4 overflow-y-auto space-y-3 bg-slate-50">
+            <!-- Welcome message -->
+            <div class="flex items-start gap-2 max-w-[85%]">
+                <div class="w-7 h-7 rounded-full bg-starplast-navy text-white flex items-center justify-center text-xs flex-shrink-0 mt-1">
+                    <i class="fa-solid fa-comment-dots text-sky-400"></i>
+                </div>
+                <div class="bg-white p-3.5 rounded-2xl shadow-sm text-xs text-slate-700 border border-slate-200 chat-bubble-ai space-y-2">
+                    <p class="font-semibold text-starplast-navy">Olá! Sou o Chatbot de Triagem da Starplast.</p>
+                    <p>Utilizo nosso <strong>Banco de Dados</strong> de competências para consultar currículos, avaliar a eficiência dos perfis cadastrados (Injeção Plástica, ISO 9001, Mecatrônica) e ajudar na seleção do RH!</p>
+                    <p class="text-[11px] text-slate-500 italic">Experimente clicar em uma consulta rápida abaixo:</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick AI Prompt Chips -->
+        <div class="p-2 bg-white border-t border-slate-200 flex gap-1.5 overflow-x-auto text-[11px]">
+            <button onclick="sendQuickPrompt('Quais candidatos possuem experiência em ISO 9001?')" class="px-2.5 py-1 bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-sky-700 rounded-full border border-slate-200 whitespace-nowrap transition">
+                🔍 ISO 9001
+            </button>
+            <button onclick="sendQuickPrompt('Quem são os 3 melhores perfis para Engenharia de Processos?')" class="px-2.5 py-1 bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-sky-700 rounded-full border border-slate-200 whitespace-nowrap transition">
+                🏆 Top Processos
+            </button>
+            <button onclick="sendQuickPrompt('Resuma as habilidades técnicas do banco de dados')" class="px-2.5 py-1 bg-slate-100 hover:bg-sky-50 text-slate-700 hover:text-sky-700 rounded-full border border-slate-200 whitespace-nowrap transition">
+                📊 Resumo Técnico
+            </button>
+        </div>
+
+        <!-- Assistant Input Box -->
+        <div class="p-3 bg-white border-t border-slate-200">
+            <form onsubmit="handleAiChatSubmit(event)" class="flex items-center gap-2">
+                <input type="text" id="ai-chat-input" placeholder="Faça uma pergunta sobre currículos ou candidatos..." class="flex-grow px-3 py-2 border border-slate-300 rounded-lg text-xs focus:outline-none focus:ring-2 focus:ring-starplast-accent">
+                <button type="submit" class="bg-starplast-navy hover:bg-starplast-blue text-white px-3.5 py-2 rounded-lg text-xs font-bold transition flex items-center gap-1 shadow-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- MODAL: CANDIDATE FILE & PROFILE INSPECTOR                                 -->
+    <!-- ========================================================================= -->
+    <div id="modal-candidate-detail" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-2 sm:p-4">
+        <div class="bg-white rounded-2xl max-w-5xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden border border-slate-200">
+            
+            <!-- Modal Header -->
+            <div class="bg-starplast-navy text-white px-6 py-4 flex items-center justify-between border-b border-slate-700">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center font-bold text-lg text-sky-400" id="detail-avatar">
+                        JS
+                    </div>
+                    <div>
+                        <h2 class="text-base font-bold flex items-center gap-2" id="detail-name">
+                            João da Silva
+                        </h2>
+                        <p class="text-xs text-sky-300" id="detail-role">Engenheiro de Processos Plásticos</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-3">
+                    <div id="detail-score-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">
+                        Eficiência Banco: 92%
+                    </div>
+                    <button onclick="closeCandidateModal()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal Navigation Tabs -->
+            <div class="bg-slate-100 border-b border-slate-200 px-6 flex space-x-4 text-xs font-semibold text-slate-600">
+                <button onclick="switchModalTab('tab-file')" id="tab-btn-file" class="py-3 border-b-2 border-starplast-navy text-starplast-navy flex items-center gap-1.5">
+                    <i class="fa-solid fa-file-pdf text-red-500"></i> Arquivo Anexado & Leitura OCR
+                </button>
+                <button onclick="switchModalTab('tab-ai')" id="tab-btn-ai" class="py-3 border-b-2 border-transparent hover:text-slate-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-database text-sky-600"></i> Avaliação do Chatbot (Banco)
+                </button>
+                <button onclick="switchModalTab('tab-notes')" id="tab-btn-notes" class="py-3 border-b-2 border-transparent hover:text-slate-900 flex items-center gap-1.5">
+                    <i class="fa-solid fa-comments text-amber-600"></i> Comentários do RH (<span id="notes-count">0</span>)
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="p-6 overflow-y-auto flex-grow space-y-6 bg-slate-50" id="modal-tab-content">
+                
+                <!-- TAB 1: FILE INSPECTOR & ORIGINAL DOCUMENT -->
+                <div id="tab-file-content" class="space-y-4">
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                        
+                        <!-- File Document Preview Simulator (Left 2 cols) -->
+                        <div class="lg:col-span-2 space-y-3">
+                            <div class="flex justify-between items-center bg-white p-3 rounded-lg border border-slate-200">
+                                <div class="flex items-center gap-2">
+                                    <i class="fa-solid fa-file-pdf text-red-500 text-xl"></i>
+                                    <div>
+                                        <span class="block text-xs font-bold text-slate-800" id="file-doc-name">curriculo_joao_silva.pdf</span>
+                                        <span class="block text-[10px] text-slate-400" id="file-doc-meta">Tamanho: 1.2 MB • Enviado em: 14/10/2026</span>
+                                    </div>
+                                </div>
+                                <button onclick="simulateDownloadFile()" class="px-2.5 py-1 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium rounded border border-slate-300 flex items-center gap-1">
+                                    <i class="fa-solid fa-download"></i> Baixar Original
+                                </button>
+                            </div>
+
+                            <!-- PDF Page Simulator Box -->
+                            <div class="pdf-page-sim border border-slate-300 rounded-xl p-6 min-h-[380px] max-h-[420px] overflow-y-auto text-slate-800 font-sans leading-relaxed text-xs space-y-4">
+                                <div class="border-b border-slate-200 pb-3 flex justify-between items-start">
+                                    <div>
+                                        <h3 class="text-base font-bold text-slate-900 uppercase tracking-wide" id="doc-view-header-name">JOÃO DA SILVA</h3>
+                                        <p class="text-slate-500 text-[11px]" id="doc-view-contact">São Paulo, SP • (11) 98765-4321 • joao.silva@email.com</p>
+                                    </div>
+                                    <span class="text-[10px] font-mono uppercase bg-slate-100 px-2 py-0.5 rounded text-slate-500">Documento Verificado OCR</span>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-bold text-starplast-navy uppercase tracking-wider text-[11px] mb-1">Resumo Profissional</h4>
+                                    <p id="doc-view-summary" class="text-slate-700 bg-sky-50/50 p-2 rounded border border-sky-100">
+                                        Engenheiro mecânico especializado em processos de injeção termoplástica com mais de 7 anos de atuação em indústria de autopeças e componentes técnicos...
+                                    </p>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-bold text-starplast-navy uppercase tracking-wider text-[11px] mb-1">Histórico Profissional Extrator</h4>
+                                    <div id="doc-view-experience" class="space-y-2 text-slate-700">
+                                        <!-- Rendered via JS -->
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-bold text-starplast-navy uppercase tracking-wider text-[11px] mb-1">Formação & Certificações Extraídas</h4>
+                                    <div id="doc-view-education" class="space-y-1 text-slate-700">
+                                        <!-- Rendered via JS -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- OCR Structured Extracted Data Sidebar (Right 1 col) -->
+                        <div class="space-y-4">
+                            <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                                <h4 class="text-xs font-bold text-starplast-navy flex items-center gap-1.5 border-b border-slate-100 pb-2">
+                                    <i class="fa-solid fa-microchip text-sky-600"></i> Extração Automática de Dados (OCR)
+                                </h4>
+                                
+                                <div class="space-y-2 text-xs">
+                                    <div>
+                                        <span class="text-slate-400 block text-[10px]">Tempo de Experiência Total</span>
+                                        <span class="font-bold text-slate-800" id="ocr-exp-years">7.5 anos na Indústria</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-slate-400 block text-[10px]">Certificação ISO Detectada</span>
+                                        <span class="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded inline-block" id="ocr-iso-tag">
+                                            <i class="fa-solid fa-check text-[10px] mr-1"></i> ISO 9001:2015 Auditada
+                                        </span>
+                                    </div>
+                                    <div>
+                                        <span class="text-slate-400 block text-[10px]">Soft Skills Extraídas</span>
+                                        <div class="flex flex-wrap gap-1 mt-1" id="ocr-soft-skills">
+                                            <!-- Pills -->
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <span class="text-slate-400 block text-[10px]">Hard Skills & Tecnologias</span>
+                                        <div class="flex flex-wrap gap-1 mt-1" id="ocr-hard-skills">
+                                            <!-- Pills -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="bg-sky-50 border border-sky-200 p-4 rounded-xl text-xs space-y-2">
+                                <span class="font-bold text-starplast-navy block flex items-center gap-1">
+                                    <i class="fa-solid fa-lightbulb text-amber-500"></i> Sugestão do Chatbot para Entrevista
+                                </span>
+                                <p id="ocr-interview-tip" class="text-slate-700 leading-relaxed">
+                                    Questionar sobre projetos de redução de setup de moldes de injeção (SMED) e atuação na manutenção preventiva de periféricos.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- TAB 2: DETAILED DATABASE EVALUATION & SCORE BREAKDOWN -->
+                <div id="tab-ai-content" class="hidden space-y-6">
+                    <!-- AI Score Cards Grid -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs text-slate-500 font-medium">Aderência Técnica</span>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-xl font-bold text-slate-800" id="ai-score-tech">95%</span>
+                                <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xs">
+                                    <i class="fa-solid fa-gears"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs text-slate-500 font-medium">Alinhamento ISO & Qualidade</span>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-xl font-bold text-slate-800" id="ai-score-quality">90%</span>
+                                <div class="w-10 h-10 rounded-full bg-blue-100 text-starplast-navy flex items-center justify-center font-bold text-xs">
+                                    <i class="fa-solid fa-certificate"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white p-4 rounded-xl border border-slate-200">
+                            <span class="text-xs text-slate-500 font-medium">Potencial Cultural Starplast</span>
+                            <div class="flex items-center justify-between mt-1">
+                                <span class="text-xl font-bold text-slate-800" id="ai-score-culture">88%</span>
+                                <div class="w-10 h-10 rounded-full bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xs">
+                                    <i class="fa-solid fa-handshake"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- AI Pros and Cons Breakdown -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-emerald-50/60 border border-emerald-200 p-4 rounded-xl space-y-2">
+                            <h4 class="text-xs font-bold text-emerald-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600"></i> Pontos Fortes em Destaque
+                            </h4>
+                            <ul id="ai-highlights-list" class="space-y-1.5 text-xs text-emerald-800 list-disc list-inside">
+                                <!-- Dynamic -->
+                            </ul>
+                        </div>
+
+                        <div class="bg-amber-50/60 border border-amber-200 p-4 rounded-xl space-y-2">
+                            <h4 class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-triangle-exclamation text-amber-600"></i> Pontos de Atenção / Aprofundar
+                            </h4>
+                            <ul id="ai-flags-list" class="space-y-1.5 text-xs text-amber-800 list-disc list-inside">
+                                <!-- Dynamic -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- AI Executive Summary -->
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 space-y-2">
+                        <h4 class="text-xs font-bold text-starplast-navy uppercase tracking-wider">Síntese Gerada pelo Chatbot (Cruzamento de Dados)</h4>
+                        <p id="ai-executive-summary" class="text-xs text-slate-700 leading-relaxed bg-slate-50 p-3 rounded-lg border border-slate-100">
+                            Candidato apresenta forte alinhamento com os requisitos técnicos da planta da Starplast...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- TAB 3: HR RECRUITER COMMENTS & STATUS UPDATES -->
+                <div id="tab-notes-content" class="hidden space-y-6">
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 space-y-3">
+                        <h4 class="text-xs font-bold text-starplast-navy flex items-center gap-1.5">
+                            <i class="fa-solid fa-plus-circle text-sky-600"></i> Adicionar Comentário do RH
+                        </h4>
+                        <textarea id="new-note-text" rows="3" placeholder="Escreva observações de entrevista, parecer dos gestores ou alinhamento salarial..." class="w-full p-2.5 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-starplast-accent focus:outline-none"></textarea>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-center gap-2">
+                                <label class="text-xs text-slate-600 font-medium">Alterar Fase:</label>
+                                <select id="cand-status-select" class="px-2 py-1 border border-slate-300 rounded text-xs bg-white font-medium">
+                                    <option value="Triagem Chatbot">Triagem Chatbot</option>
+                                    <option value="Entrevista RH">Entrevista RH</option>
+                                    <option value="Avaliação Técnica">Avaliação Técnica</option>
+                                    <option value="Entrevista Gestor">Entrevista Gestor</option>
+                                    <option value="Aprovado / Contratar">Aprovado / Contratar</option>
+                                    <option value="Banco de Reserva">Banco de Reserva</option>
+                                </select>
+                            </div>
+
+                            <button onclick="saveHrNoteAndStatus()" class="px-4 py-2 bg-starplast-navy hover:bg-starplast-blue text-white font-bold text-xs rounded-lg transition shadow-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-floppy-disk"></i> Salvar Registro
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Existing Comments Timeline -->
+                    <div class="space-y-3">
+                        <h4 class="text-xs font-bold text-slate-700 uppercase tracking-wider">Histórico de Observações do RH</h4>
+                        <div id="notes-timeline" class="space-y-2">
+                            <!-- Rendered via JS -->
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="bg-slate-100 px-6 py-3 border-t border-slate-200 flex justify-between items-center text-xs">
+                <span class="text-slate-500">ID Candidato: <span id="detail-cand-id" class="font-mono font-bold text-slate-700">#STP-001</span></span>
+                <div class="flex gap-2">
+                    <button onclick="triggerEmailSchedule()" class="px-3 py-1.5 bg-sky-600 hover:bg-sky-700 text-white font-semibold rounded-lg transition flex items-center gap-1">
+                        <i class="fa-solid fa-envelope"></i> Convocar para Entrevista
+                    </button>
+                    <button onclick="closeCandidateModal()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold rounded-lg transition">
+                        Fechar
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- MODAL: UPLOAD EXTERNAL RESUME TESTER -->
+    <div id="modal-external-upload" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4 border border-slate-200">
+            <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+                <h3 class="text-base font-bold text-starplast-navy flex items-center gap-2">
+                    <i class="fa-solid fa-file-arrow-up text-sky-600"></i> Testar Leitor de PDF no Banco (RH)
+                </h3>
+                <button onclick="closeExternalResumeModal()" class="text-slate-400 hover:text-slate-600">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <p class="text-xs text-slate-600">
+                Selecione ou simule o upload de um currículo externo para que o leitor da Starplast extraia os dados, armazene no banco e calcule a eficiência pelo Chatbot.
+            </p>
+
+            <form onsubmit="handleHrExternalUpload(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Candidato *</label>
+                    <input type="text" id="hr-upload-name" required placeholder="Ex: Mariane Barbosa" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-starplast-accent">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Vaga Alvo *</label>
+                    <select id="hr-upload-role" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-starplast-accent bg-white">
+                        <option value="Engenheiro de Processos Plásticos">Engenheiro de Processos Plásticos</option>
+                        <option value="Supervisor de Qualidade (ISO 9001)">Supervisor de Qualidade (ISO 9001)</option>
+                        <option value="Operador de Injeção & Molde">Operador de Injeção & Molde</option>
+                        <option value="Técnico de Manutenção Mecatrônica">Técnico de Manutenção Mecatrônica</option>
+                        <option value="Analista de Logística e PCP">Analista de Logística e PCP</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Selecione Arquivo PDF/DOC *</label>
+                    <input type="file" required accept=".pdf,.doc,.docx" class="w-full text-xs text-slate-500 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeExternalResumeModal()" class="px-4 py-2 bg-slate-100 text-slate-700 text-xs font-semibold rounded-lg">Cancelar</button>
+                    <button type="submit" class="px-4 py-2 bg-starplast-navy text-white text-xs font-bold rounded-lg hover:bg-starplast-blue flex items-center gap-1.5">
+                        <i class="fa-solid fa-wand-magic-sparkles text-sky-400"></i> Indexar e Analisar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                              -->
+    <!-- ========================================================================= -->
+    <script>
+        // Mock Candidates Database with deep files, OCR data and AI evaluations
+        let candidatesData = [
+            {
+                id: "STP-101",
+                name: "João Carlos da Silva",
+                email: "joao.silva@email.com",
+                phone: "(11) 98844-3322",
+                role: "Engenheiro de Processos Plásticos",
+                matchScore: 94,
+                status: "Entrevista RH",
+                fileName: "Curriculo_Eng_JoaoSilva_2026.pdf",
+                fileSize: "1.4 MB",
+                uploadDate: "12/10/2026",
+                summary: "Engenheiro Mecânico com 8 anos de experiência focada em moldes de injeção termoplástica de alta precisão, otimização de ciclos de produção, setup rápido (SMED) e projetos de eficiência energética industrial.",
+                experience: [
+                    { title: "Engenheiro de Processos Plásticos", company: "Indústria Polímeros do Brasil", period: "2021 - Atual", desc: "Responsável por 12 máquinas injetoras de 150t a 800t. Reduziu refugos de peças técnicas em 18% através de reparametrização de pressão de recalque." },
+                    { title: "Analista de Injeção Plástica Sr.", company: "PlastTech Soluções", period: "2018 - 2021", desc: "Elaboração de FMEA de processo e acompanhamento de try-outs de novos moldes." }
+                ],
+                education: [
+                    "Bacharelado em Engenharia Mecânica - FEI (2017)",
+                    "Especialização em Moldagem por Injeção & Polímeros - SENAI Cimatec"
+                ],
+                hardSkills: ["Injeção Plástica", "Moldes de Precisão", "SMED", "PPAP / FMEA", "SolidWorks", "ISO 9001"],
+                softSkills: ["Liderança de Chão de Fábrica", "Resolução Analítica de Problemas", "Comunicação Clara"],
+                aiBreakdown: {
+                    techScore: 96,
+                    qualityScore: 92,
+                    cultureScore: 94,
+                    highlights: [
+                        "Forte histórico em otimização de ciclos de máquinas injetoras de médio e grande porte",
+                        "Domínio prático das normas ISO 9001 e ferramentas de qualidade do setor automotivo/moveleiro",
+                        "Experiência com try-outs de moldes e redução de refugos"
+                    ],
+                    flags: [
+                        "Pretensão salarial ligeiramente acima do piso da média da vaga (verificar na entrevista RH)"
+                    ],
+                    executiveSummary: "Candidato de altíssimo gabarito técnico. Possui total afinidade com a linha de produção da Starplast. Altamente recomendado para avanço imediato para entrevista presencial com o Gestor de Planta.",
+                    interviewTip: "Pedir exemplos específicos de resoluções de defeitos de chupagem e empenamento em resinas de PP e ABS."
+                },
+                notes: [
+                    { author: "Camila (Recrutadora RH)", date: "13/10/2026 14:30", text: "Candidato atendeu muito bem no contato telefônico inicial. Demonstrou grande energia e facilidade de comunicação." }
+                ]
+            },
+            {
+                id: "STP-102",
+                name: "Beatriz M. Santos",
+                email: "beatriz.santos@qualidade.com",
+                phone: "(11) 97112-9988",
+                role: "Supervisor de Qualidade (ISO 9001)",
+                matchScore: 89,
+                status: "Triagem Chatbot",
+                fileName: "Beatriz_Santos_CV_Qualidade.pdf",
+                fileSize: "980 KB",
+                uploadDate: "13/10/2026",
+                summary: "Especialista em Gestão da Qualidade Industrial e Auditoria Interna ISO 9001:2015. Vasta atuação em controle estatístico de processo (CEP), gestão de não conformidades e homologação de fornecedores.",
+                experience: [
+                    { title: "Supervisora de Garantia da Qualidade", company: "Embalagens Industriais SP", period: "2020 - 2026", desc: "Liderança de equipe de 10 inspetores de qualidade. Implementação de KPIs de refugo e auditorias ISO 9001." },
+                    { title: "Auditora da Qualidade Plena", company: "MoveisPlast S/A", period: "2017 - 2020", desc: "Aplicação de ferramentas 8D, Masp e diagrama de Ishikawa." }
+                ],
+                education: [
+                    "Engenharia de Produção - UNESP (2016)",
+                    "Auditora Líder ISO 9001:2015 Certificada (IRCA)"
+                ],
+                hardSkills: ["ISO 9001:2015", "Auditoria Interna", "CEP (Controle Estatístico)", "MASP / 8D", "Gestão de Fornecedores"],
+                softSkills: ["Gestão de Conflitos", "Visão Sistêmica", "Foco em Processos"],
+                aiBreakdown: {
+                    techScore: 92,
+                    qualityScore: 98,
+                    cultureScore: 85,
+                    highlights: [
+                        "Certificação IRCA Auditora Líder com auditorias ISO comprovadas no setor fabril",
+                        "Domínio absoluto de MASP, 8D e RNCs de alto impacto",
+                        "Experiência com equipe direta de inspeção no piso fabril"
+                    ],
+                    flags: [
+                        "Pouca experiência prévia no segmento específico de capacetes/equipamentos de proteção"
+                    ],
+                    executiveSummary: "Candidata extremamente sólida na disciplina de garantia da qualidade ISO 9001. Encaixe excelente para elevar o nível de compliance técnico da Starplast.",
+                    interviewTip: "Investigar metodologia utilizada para engajar operadores no preenchimento de fichas de inspeção na linha."
+                },
+                notes: []
+            },
+            {
+                id: "STP-103",
+                name: "Marcelo Oliveira Junior",
+                email: "marcelo.injecao@gmail.com",
+                phone: "(19) 98223-1100",
+                role: "Operador de Injeção & Molde",
+                matchScore: 82,
+                status: "Avaliação Técnica",
+                fileName: "CV_Marcelo_Operador_Injecao.docx",
+                fileSize: "620 KB",
+                uploadDate: "10/10/2026",
+                summary: "Técnico em Plásticos com 5 anos de experiência prática na operação, troca de moldes e abastecimento de máquinas injetoras automatizadas (Romi, Engel, Haitian).",
+                experience: [
+                    { title: "Operador de Injeção Plástica II", company: "PlastiSul Componentes", period: "2022 - 2026", desc: "Operação diária de injetoras, regulagem de temperatura de canhão, secagem de matéria-prima e inspeção dimensional." }
+                ],
+                education: [
+                    "Técnico em Plásticos - SENAI Mario Amato (2021)"
+                ],
+                hardSkills: ["Operação de Injetoras", "Troca de Moldes", "Ponte Rolante", "Metrologia Básica", "Metrologia / Paquímetro"],
+                softSkills: ["Proatividade", "Trabalho em Equipe", "Disciplina Operacional"],
+                aiBreakdown: {
+                    techScore: 85,
+                    qualityScore: 78,
+                    cultureScore: 84,
+                    highlights: [
+                        "Formação técnica específica pelo SENAI em Plásticos",
+                        "Curso válido de Ponte Rolante e NR-12",
+                        "Experiência em máquinas automatizadas modernas"
+                    ],
+                    flags: [
+                        "Disponibilidade apenas para o 2º ou 3º turno (verificar escala de trabalho)"
+                    ],
+                    executiveSummary: "Perfeitamente qualificado para a operação direta no piso fabril. Score alinhado com a busca de operadores técnicos instruídos.",
+                    interviewTip: "Avaliar conhecimentos de segurança NR-12 e procedimento de travamento durante trocas de moldes."
+                },
+                notes: [
+                    { author: "Marcos (Supervisor Produção)", date: "11/10/2026 09:15", text: "Agendado teste de bancada e metrologia básica para quinta-feira." }
+                ]
+            },
+            {
+                id: "STP-104",
+                name: "Lucas Mendes Ferreira",
+                email: "lucas.mendes.mecatronica@outlook.com",
+                phone: "(11) 96544-2211",
+                role: "Técnico de Manutenção Mecatrônica",
+                matchScore: 91,
+                status: "Entrevista Gestor",
+                fileName: "Lucas_Mendes_Mecatronica_CV.pdf",
+                fileSize: "1.1 MB",
+                uploadDate: "11/10/2026",
+                summary: "Técnico Mecatrônico com expertise em manutenção preventiva, preditiva e corretiva de injetoras plásticas, robôs cartesianos, chillers, sistemas hidráulicos e pneumáticos.",
+                experience: [
+                    { title: "Técnico de Manutenção Mecânica/Elétrica", company: "MundiPlast Indústria", period: "2019 - 2026", desc: "Diagnóstico de falhas em CLPs Siemens, inversores de frequência e bombas de vazão variável em injetoras." }
+                ],
+                education: [
+                    "Técnico em Mecatrônica - ETEC (2018)",
+                    "NR-10 e NR-35 Atualizadas"
+                ],
+                hardSkills: ["Manutenção Hidráulica", "Pneumática", "CLP Siemens", "Robótica de Extração", "Inversores de Frequência"],
+                softSkills: ["Agilidade sob Pressão", "Raciocínio Lógico", "Segurança em Primeiro Lugar"],
+                aiBreakdown: {
+                    techScore: 94,
+                    qualityScore: 88,
+                    cultureScore: 90,
+                    highlights: [
+                        "Conhecimento integrado de mecânica, elétrica e programação de robôs de extração",
+                        "Certificações de segurança NR-10 e NR-35 ativas",
+                        "Prática direta em ambiente de injeção plástica contínua"
+                    ],
+                    flags: [
+                        "Nenhum ponto de atenção crítico identificado."
+                    ],
+                    executiveSummary: "Candidato técnico completo com perfil exatamente demandado pela equipe de manutenção da Starplast.",
+                    interviewTip: "Questionar sobre experiência com manutenção em servomotores e sistemas de caldeira/chillers."
+                },
+                notes: []
+            }
+        ];
+
+        // Active candidate selected in Modal
+        let activeCandidateId = null;
+
+        window.onload = function() {
+            renderPublicJobs();
+            renderCandidatesTable();
+            updateMetricsKPIs();
+        };
+
+        // Navigation View Switcher
+        function switchView(viewName) {
+            const portalSec = document.getElementById('view-portal');
+            const hrSec = document.getElementById('view-hr');
+            const btnPortal = document.getElementById('btn-view-portal');
+            const btnHr = document.getElementById('btn-view-hr');
+
+            if (viewName === 'portal') {
+                portalSec.classList.remove('hidden');
+                hrSec.classList.add('hidden');
+                
+                btnPortal.className = "px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-starplast-navy text-white shadow-sm";
+                btnHr.className = "px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200";
+            } else {
+                portalSec.classList.add('hidden');
+                hrSec.classList.remove('hidden');
+
+                btnHr.className = "px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-starplast-navy text-white shadow-sm";
+                btnPortal.className = "px-4 py-2 rounded-lg text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200";
+            }
+        }
+
+        const mockPublicJobs = [
+            { id: 1, title: "Engenheiro de Processos Plásticos", dept: "Engenharia / Planta II", loc: "São Paulo, SP", type: "CLT - Presencial", badge: "Urgente", desc: "Responsável pelo desenvolvimento e parametrização de processos de injeção de termoplásticos, otimização de ciclos e try-out de moldes técnicos." },
+            { id: 2, title: "Supervisor de Qualidade (ISO 9001)", dept: "Garantia da Qualidade", loc: "São Paulo, SP", type: "CLT - Presencial", badge: "Destaque", desc: "Liderança de equipe de inspeção, auditorias de processo ISO 9001:2015, tratativas de não-conformidades e controle estatístico CEP." },
+            { id: 3, title: "Operador de Injeção & Molde", dept: "Produção Fabril", loc: "São Paulo, SP", type: "CLT - 3 Turnos", badge: "Várias Vagas", desc: "Operação e regulação básica de máquinas injetoras automáticas, troca de matrizes, abastecimento e inspeção visual de peças." },
+            { id: 4, title: "Técnico de Manutenção Mecatrônica", dept: "Manutenção Industrial", loc: "São Paulo, SP", type: "CLT - Presencial", badge: "Técnico", desc: "Execução de manutenções preventivas e corretivas elétricas/mecânicas em máquinas injetoras, comandos CLP e periféricos robóticos." },
+            { id: 5, title: "Analista de Logística e PCP", dept: "Planejamento & Logística", loc: "São Paulo, SP", type: "CLT - Híbrido", badge: "Corporativo", desc: "Programação da produção industrial, acompanhamento de estoque de resinas poliméricas e expedição de produtos finais." }
+        ];
+
+        function renderPublicJobs(searchQuery = '') {
+            const grid = document.getElementById('jobs-grid');
+            grid.innerHTML = '';
+
+            const filtered = mockPublicJobs.filter(j => 
+                j.title.toLowerCase().includes(searchQuery.toLowerCase()) || 
+                j.dept.toLowerCase().includes(searchQuery.toLowerCase())
+            );
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-slate-400 font-medium text-sm">Nenhuma vaga encontrada para esta busca.</div>`;
+                return;
+            }
+
+            filtered.forEach(job => {
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl p-6 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4 hover:border-starplast-accent";
+                card.innerHTML = `
+                    <div>
+                        <div class="flex justify-between items-start mb-2">
+                            <span class="text-[10px] uppercase tracking-wider font-extrabold px-2 py-0.5 rounded bg-sky-50 text-starplast-navy border border-sky-200">${job.badge}</span>
+                            <span class="text-xs text-slate-400 flex items-center gap-1"><i class="fa-solid fa-location-dot"></i> ${job.loc}</span>
+                        </div>
+                        <h3 class="text-base font-bold text-slate-900 group-hover:text-starplast-navy">${job.title}</h3>
+                        <p class="text-xs font-medium text-sky-600 mb-3">${job.dept} • ${job.type}</p>
+                        <p class="text-xs text-slate-600 leading-relaxed line-clamp-3">${job.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <span class="text-[11px] text-slate-400 flex items-center gap-1"><i class="fa-solid fa-circle-check text-emerald-500"></i> Match no Banco Ativo</span>
+                        <button onclick="applyToJob('${job.title}')" class="px-3.5 py-1.5 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-lg transition flex items-center gap-1">
+                            <span>Candidatar-se</span>
+                            <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterPublicJobs() {
+            const query = document.getElementById('job-search-input').value;
+            renderPublicJobs(query);
+        }
+
+        function applyToJob(jobTitle) {
+            document.getElementById('cand-role').value = jobTitle;
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            showToast(`Vaga "${jobTitle}" selecionada no formulário de envio!`, 'info');
+        }
+
+        function updateFileName(input) {
+            if (input.files && input.files[0]) {
+                const name = input.files[0].name;
+                document.getElementById('file-label-text').textContent = "Arquivo: " + name;
+                document.getElementById('file-icon').className = "fa-solid fa-file-circle-check text-2xl text-emerald-500 mb-1 block";
+            }
+        }
+
+        function handleCandidateSubmit(event) {
+            event.preventDefault();
+            const submitBtn = document.getElementById('btn-submit-candidate');
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin"></i> Processando PDF no Banco...`;
+
+            const name = document.getElementById('cand-name').value;
+            const email = document.getElementById('cand-email').value;
+            const phone = document.getElementById('cand-phone').value;
+            const role = document.getElementById('cand-role').value;
+            const fileInput = document.getElementById('cand-file');
+            const fileName = fileInput.files[0] ? fileInput.files[0].name : "Curriculo_Anexo.pdf";
+
+            // Simulated processing time
+            setTimeout(() => {
+                // Generate automated score based on database rules
+                const calculatedScore = Math.floor(Math.random() * 20) + 78; // 78% - 98%
+                const newCandId = "STP-" + Math.floor(100 + Math.random() * 900);
+
+                const newCand = {
+                    id: newCandId,
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    role: role,
+                    matchScore: calculatedScore,
+                    status: "Triagem Chatbot",
+                    fileName: fileName,
+                    fileSize: "1.1 MB",
+                    uploadDate: new Date().toLocaleDateString('pt-BR'),
+                    summary: `Candidato cadastrado via Portal Starplast para a vaga de ${role}. Leitura OCR identificou competências técnicas relevantes no documento.`,
+                    experience: [
+                        { title: role, company: "Experiência Industrial Anterior", period: "2022 - 2026", desc: "Atuação direta em processos produtivos e conformidade com rotinas industriais." }
+                    ],
+                    education: ["Formação Extraída via PDF / Análise OCR Starplast"],
+                    hardSkills: ["Qualidade ISO", "Processos Industriais", "Segurança Fabril", "Rotina Operacional"],
+                    softSkills: ["Comprometimento", "Trabalho em Equipe", "Adaptabilidade"],
+                    aiBreakdown: {
+                        techScore: calculatedScore,
+                        qualityScore: Math.floor(calculatedScore * 0.95),
+                        cultureScore: 90,
+                        highlights: [
+                            `Eficiência estimada em ${calculatedScore}% no banco de dados para a posição de ${role}`,
+                            "Documento estruturado corretamente em conformidade com o padrão de leitura da Starplast",
+                            "Experiência com rotinas de qualidade e ambiente fabril"
+                        ],
+                        flags: [
+                            "Recomenda-se validar dados de formação técnica presencialmente durante a entrevista RH"
+                        ],
+                        executiveSummary: `Perfil cadastrado com sucesso. O cruzamento no banco de dados indica um alinhamento satisfatório com os requisitos da Starplast para a vaga de ${role}.`,
+                        interviewTip: "Conduzir perguntas focadas em casos práticos do histórico de realizações."
+                    },
+                    notes: [
+                        { author: "Chatbot RH (Sistema)", date: new Date().toLocaleString('pt-BR'), text: "Candidato indexado e avaliado automaticamente no Banco de Talentos." }
+                    ]
+                };
+
+                candidatesData.unshift(newCand);
+                
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Cadastrar e Avaliar no Banco`;
+                document.getElementById('candidate-quick-form').reset();
+                document.getElementById('file-label-text').textContent = "Clique ou arraste seu arquivo aqui";
+                document.getElementById('file-icon').className = "fa-solid fa-file-pdf text-2xl text-slate-400 mb-1 block";
+
+                showToast(`Currículo de ${name} avaliado pelo Chatbot no banco! Eficiência: ${calculatedScore}%`, 'success');
+                
+                // Refresh HR views
+                renderCandidatesTable();
+                updateMetricsKPIs();
+
+            }, 1800);
+        }
+
+        function renderCandidatesTable() {
+            const tbody = document.getElementById('candidates-table-body');
+            tbody.innerHTML = '';
+
+            const searchVal = document.getElementById('hr-search-input').value.toLowerCase();
+            const roleVal = document.getElementById('hr-filter-role').value;
+            const fitVal = document.getElementById('hr-filter-fit').value;
+
+            const filtered = candidatesData.filter(c => {
+                const matchesSearch = c.name.toLowerCase().includes(searchVal) || 
+                                      c.role.toLowerCase().includes(searchVal) ||
+                                      c.hardSkills.some(s => s.toLowerCase().includes(searchVal));
+
+                const matchesRole = roleVal === '' || c.role === roleVal;
+
+                let matchesFit = true;
+                if (fitVal === 'high') matchesFit = c.matchScore >= 80;
+                else if (fitVal === 'medium') matchesFit = c.matchScore >= 60 && c.matchScore < 80;
+                else if (fitVal === 'low') matchesFit = c.matchScore < 60;
+
+                return matchesSearch && matchesRole && matchesFit;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="text-center py-8 text-slate-400 font-medium">
+                            Nenhum candidato encontrado com os filtros aplicados.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            filtered.forEach(cand => {
+                let scoreColor = "bg-emerald-100 text-emerald-800 border-emerald-300";
+                if (cand.matchScore < 80 && cand.matchScore >= 65) scoreColor = "bg-sky-100 text-sky-800 border-sky-300";
+                if (cand.matchScore < 65) scoreColor = "bg-amber-100 text-amber-800 border-amber-300";
+
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition border-b border-slate-100 cursor-pointer";
+                tr.onclick = (e) => {
+                    // Prevent row click if clicking action button specifically
+                    if (!e.target.closest('button')) {
+                        openCandidateModal(cand.id);
+                    }
+                };
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-semibold text-slate-800 flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-starplast-navy text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                            ${getInitials(cand.name)}
+                        </div>
+                        <div>
+                            <span class="block text-xs font-bold text-slate-900">${cand.name}</span>
+                            <span class="block text-[10px] text-slate-400">${cand.email}</span>
+                        </div>
+                    </td>
+                    <td class="py-3 px-4 font-medium text-slate-700">${cand.role}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bold border ${scoreColor} inline-flex items-center gap-1">
+                            <i class="fa-solid fa-sparkles text-[10px]"></i> ${cand.matchScore}%
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-600">
+                        <span class="inline-flex items-center gap-1 text-[11px] text-slate-700 bg-slate-100 px-2 py-1 rounded border border-slate-200">
+                            <i class="fa-solid fa-file-pdf text-red-500"></i> ${cand.fileName}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="px-2.5 py-0.5 rounded text-[11px] font-semibold bg-slate-100 text-slate-700 border border-slate-300">
+                            ${cand.status}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-right space-x-1">
+                        <button onclick="openCandidateModal('${cand.id}', 'tab-file')" title="Inspecionar Arquivo Anexado" class="p-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded transition">
+                            <i class="fa-solid fa-file-lines text-xs"></i>
+                        </button>
+                        <button onclick="openCandidateModal('${cand.id}', 'tab-ai')" title="Ver Avaliação do Chatbot" class="p-1.5 bg-sky-50 hover:bg-sky-100 text-sky-700 rounded transition">
+                            <i class="fa-solid fa-database text-xs"></i>
+                        </button>
+                        <button onclick="openCandidateModal('${cand.id}', 'tab-notes')" title="Comentários RH" class="p-1.5 bg-amber-50 hover:bg-amber-100 text-amber-700 rounded transition">
+                            <i class="fa-solid fa-comments text-xs"></i>
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function updateMetricsKPIs() {
+            const total = candidatesData.length;
+            const highFit = candidatesData.filter(c => c.matchScore >= 80).length;
+            const avgScore = Math.round(candidatesData.reduce((acc, c) => acc + c.matchScore, 0) / (total || 1));
+
+            document.getElementById('kpi-total').textContent = total;
+            document.getElementById('kpi-analyzed').textContent = total;
+            document.getElementById('kpi-high-fit').textContent = highFit;
+            document.getElementById('kpi-avg-score').textContent = avgScore + "%";
+        }
+
+        function openCandidateModal(candId, initialTab = 'tab-file') {
+            const cand = candidatesData.find(c => c.id === candId);
+            if (!cand) return;
+
+            activeCandidateId = candId;
+
+            // Header info
+            document.getElementById('detail-avatar').textContent = getInitials(cand.name);
+            document.getElementById('detail-name').textContent = cand.name;
+            document.getElementById('detail-role').textContent = cand.role;
+            document.getElementById('detail-cand-id').textContent = "#" + cand.id;
+            document.getElementById('detail-score-badge').textContent = `Eficiência Banco: ${cand.matchScore}%`;
+
+            // Tab 1: File & OCR Data
+            document.getElementById('file-doc-name').textContent = cand.fileName;
+            document.getElementById('file-doc-meta').textContent = `Tamanho: ${cand.fileSize} • Enviado em: ${cand.uploadDate}`;
+            document.getElementById('doc-view-header-name').textContent = cand.name;
+            document.getElementById('doc-view-contact').textContent = `${cand.email} • ${cand.phone}`;
+            document.getElementById('doc-view-summary').textContent = cand.summary;
+
+            // Render experiences in doc
+            const expContainer = document.getElementById('doc-view-experience');
+            expContainer.innerHTML = '';
+            cand.experience.forEach(exp => {
+                expContainer.innerHTML += `
+                    <div class="border-l-2 border-slate-300 pl-2">
+                        <span class="font-bold text-slate-800">${exp.title}</span> — <span class="text-slate-600">${exp.company}</span> <span class="text-slate-400">(${exp.period})</span>
+                        <p class="text-[11px] text-slate-600 mt-0.5">${exp.desc}</p>
+                    </div>
+                `;
+            });
+
+            // Render education
+            const eduContainer = document.getElementById('doc-view-education');
+            eduContainer.innerHTML = '';
+            cand.education.forEach(edu => {
+                eduContainer.innerHTML += `<p class="text-[11px]">• ${edu}</p>`;
+            });
+
+            // Render OCR Sidebar
+            document.getElementById('ocr-soft-skills').innerHTML = cand.softSkills.map(s => `<span class="bg-slate-100 text-slate-700 px-2 py-0.5 rounded text-[10px] font-medium border border-slate-200">${s}</span>`).join('');
+            document.getElementById('ocr-hard-skills').innerHTML = cand.hardSkills.map(h => `<span class="bg-sky-50 text-sky-800 px-2 py-0.5 rounded text-[10px] font-semibold border border-sky-200">${h}</span>`).join('');
+            document.getElementById('ocr-interview-tip').textContent = cand.aiBreakdown.interviewTip || "Focus on technical achievements and team collaboration.";
+
+            // Tab 2: AI Breakdown
+            document.getElementById('ai-score-tech').textContent = cand.aiBreakdown.techScore + "%";
+            document.getElementById('ai-score-quality').textContent = cand.aiBreakdown.qualityScore + "%";
+            document.getElementById('ai-score-culture').textContent = cand.aiBreakdown.cultureScore + "%";
+            
+            document.getElementById('ai-highlights-list').innerHTML = cand.aiBreakdown.highlights.map(h => `<li>${h}</li>`).join('');
+            document.getElementById('ai-flags-list').innerHTML = cand.aiBreakdown.flags.map(f => `<li>${f}</li>`).join('');
+            document.getElementById('ai-executive-summary').textContent = cand.aiBreakdown.executiveSummary;
+
+            // Tab 3: Notes & Comments
+            document.getElementById('cand-status-select').value = cand.status;
+            renderNotesTimeline(cand);
+
+            // Open Modal & switch tab
+            document.getElementById('modal-candidate-detail').classList.remove('hidden');
+            switchModalTab(initialTab);
+        }
+
+        function closeCandidateModal() {
+            document.getElementById('modal-candidate-detail').classList.add('hidden');
+        }
+
+        function switchModalTab(tabId) {
+            // Tab Buttons
+            document.getElementById('tab-btn-file').className = "py-3 border-b-2 flex items-center gap-1.5 " + (tabId === 'tab-file' ? "border-starplast-navy text-starplast-navy" : "border-transparent text-slate-500 hover:text-slate-800");
+            document.getElementById('tab-btn-ai').className = "py-3 border-b-2 flex items-center gap-1.5 " + (tabId === 'tab-ai' ? "border-starplast-navy text-starplast-navy" : "border-transparent text-slate-500 hover:text-slate-800");
+            document.getElementById('tab-btn-notes').className = "py-3 border-b-2 flex items-center gap-1.5 " + (tabId === 'tab-notes' ? "border-starplast-navy text-starplast-navy" : "border-transparent text-slate-500 hover:text-slate-800");
+
+            // Tab Contents
+            document.getElementById('tab-file-content').className = tabId === 'tab-file' ? "block space-y-4" : "hidden";
+            document.getElementById('tab-ai-content').className = tabId === 'tab-ai' ? "block space-y-6" : "hidden";
+            document.getElementById('tab-notes-content').className = tabId === 'tab-notes' ? "block space-y-6" : "hidden";
+        }
+
+        function renderNotesTimeline(cand) {
+            const container = document.getElementById('notes-timeline');
+            document.getElementById('notes-count').textContent = cand.notes.length;
+            container.innerHTML = '';
+
+            if (cand.notes.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 italic">Nenhum comentário adicionado ainda. Seja o primeiro a registrar parecer!</p>`;
+                return;
+            }
+
+            cand.notes.forEach(note => {
+                container.innerHTML += `
+                    <div class="bg-white p-3 rounded-lg border border-slate-200 text-xs space-y-1">
+                        <div class="flex justify-between items-center text-slate-500 text-[10px]">
+                            <span class="font-bold text-starplast-navy">${note.author}</span>
+                            <span>${note.date}</span>
+                        </div>
+                        <p class="text-slate-700">${note.text}</p>
+                    </div>
+                `;
+            });
+        }
+
+        function saveHrNoteAndStatus() {
+            if (!activeCandidateId) return;
+            const cand = candidatesData.find(c => c.id === activeCandidateId);
+            if (!cand) return;
+
+            const noteText = document.getElementById('new-note-text').value.trim();
+            const newStatus = document.getElementById('cand-status-select').value;
+
+            cand.status = newStatus;
+
+            if (noteText) {
+                cand.notes.unshift({
+                    author: "Recrutador RH (Você)",
+                    date: new Date().toLocaleString('pt-BR'),
+                    text: noteText
+                });
+                document.getElementById('new-note-text').value = '';
+            }
+
+            renderNotesTimeline(cand);
+            renderCandidatesTable();
+            showToast('Observações e status atualizados com sucesso!', 'success');
+        }
+
+        function simulateDownloadFile() {
+            showToast('Download do currículo original iniciado...', 'info');
+        }
+
+        function triggerEmailSchedule() {
+            if (!activeCandidateId) return;
+            const cand = candidatesData.find(c => c.id === activeCandidateId);
+            showToast(`E-mail de convocação enviado para ${cand.email}!`, 'success');
+        }
+
+        function toggleAiAssistantDrawer() {
+            const drawer = document.getElementById('ai-assistant-drawer');
+            drawer.classList.toggle('translate-x-full');
+        }
+
+        function sendQuickPrompt(text) {
+            document.getElementById('ai-chat-input').value = text;
+            handleAiChatSubmit(new Event('submit'));
+        }
+
+        function handleAiChatSubmit(e) {
+            e.preventDefault();
+            const input = document.getElementById('ai-chat-input');
+            const query = input.value.trim();
+            if (!query) return;
+
+            // Add User Message
+            appendChatMessage('user', query);
+            input.value = '';
+
+            // Generate AI Answer
+            setTimeout(() => {
+                const answer = generateAiResponse(query);
+                appendChatMessage('ai', answer);
+            }, 700);
+        }
+
+        function appendChatMessage(sender, text) {
+            const container = document.getElementById('ai-chat-messages');
+            const msgDiv = document.createElement('div');
+
+            if (sender === 'user') {
+                msgDiv.className = "flex items-start gap-2 justify-end max-w-[85%] ml-auto";
+                msgDiv.innerHTML = `
+                    <div class="bg-starplast-navy text-white p-3 rounded-2xl shadow-sm text-xs chat-bubble-user">
+                        ${text}
+                    </div>
+                `;
+            } else {
+                msgDiv.className = "flex items-start gap-2 max-w-[85%]";
+                msgDiv.innerHTML = `
+                    <div class="w-7 h-7 rounded-full bg-starplast-navy text-white flex items-center justify-center text-xs flex-shrink-0 mt-1">
+                        <i class="fa-solid fa-comment-dots text-sky-400"></i>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl shadow-sm text-xs text-slate-700 border border-slate-200 chat-bubble-ai leading-relaxed space-y-1">
+                        ${text}
+                    </div>
+                `;
+            }
+
+            container.appendChild(msgDiv);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function generateAiResponse(query) {
+            const q = query.toLowerCase();
+
+            if (q.includes('iso 9001') || q.includes('qualidade')) {
+                const isoCands = candidatesData.filter(c => c.hardSkills.some(s => s.includes('ISO 9001')));
+                return `<strong>Encontrei ${isoCands.length} candidato(s) com domínio da ISO 9001:</strong><br><br>` +
+                    isoCands.map(c => `• <strong>${c.name}</strong> (${c.role}) - Match I.A: ${c.matchScore}%`).join('<br>') +
+                    `<br><br><em>Dica: Beatriz M. Santos possui certificação Auditora Líder IRCA.</em>`;
+            }
+
+            if (q.includes('melhores') || q.includes('top') || q.includes('engenharia') || q.includes('processos')) {
+                const topProcess = candidatesData.filter(c => c.role.includes('Engenheiro')).sort((a,b) => b.matchScore - a.matchScore);
+                return `<strong>Principais destaques para Engenharia de Processos:</strong><br><br>` +
+                    topProcess.map(c => `🥇 <strong>${c.name}</strong> - Score ${c.matchScore}%<br><em>${c.summary.substring(0, 90)}...</em>`).join('<br><br>');
+            }
+
+            if (q.includes('resumo') || q.includes('banco') || q.includes('estatística')) {
+                return `<strong>Resumo Executivo do Banco de Talentos Starplast:</strong><br>` +
+                    `• Total de Candidatos: ${candidatesData.length}<br>` +
+                    `• Média de Match: ${Math.round(candidatesData.reduce((a,b)=>a+b.matchScore,0)/candidatesData.length)}%<br>` +
+                    `• Principais Habilidades no Banco: Injeção Plástica, ISO 9001:2015, Manutenção Mecatrônica, SMED e Metrologia.`;
+            }
+
+            // Generic intelligent fallback
+            return `Analisando a base de dados Starplast para sua solicitação...<br><br>` +
+                `Recomendo filtrar a tabela por vaga específica ou clicar em <strong>"Análise Completa I.A."</strong> para visualizar os pareceres detalhados. Posso também auxiliar na redação de convites para entrevistas!`;
+        }
+
+        function openExternalResumeModal() {
+            document.getElementById('modal-external-upload').classList.remove('hidden');
+        }
+
+        function closeExternalResumeModal() {
+            document.getElementById('modal-external-upload').classList.add('hidden');
+        }
+
+        function handleHrExternalUpload(e) {
+            e.preventDefault();
+            const name = document.getElementById('hr-upload-name').value;
+            const role = document.getElementById('hr-upload-role').value;
+
+            closeExternalResumeModal();
+            showToast(`PDF de ${name} lido via OCR. Criando perfil e pontuando...`, 'info');
+
+            setTimeout(() => {
+                const newCand = {
+                    id: "STP-" + Math.floor(100 + Math.random() * 900),
+                    name: name,
+                    email: name.toLowerCase().replace(/\s+/g, '.') + "@exemplo.com",
+                    phone: "(11) 9" + Math.floor(10000000 + Math.random() * 90000000),
+                    role: role,
+                    matchScore: 88,
+                    status: "Triagem Chatbot",
+                    fileName: `Curriculo_${name.replace(/\s+/g, '_')}.pdf`,
+                    fileSize: "1.2 MB",
+                    uploadDate: new Date().toLocaleDateString('pt-BR'),
+                    summary: `Currículo externo importado pelo RH. Leitura OCR concluiu boa compatibilidade técnica com as linhas de produção da Starplast.`,
+                    experience: [
+                        { title: role, company: "Empresa de Transformação Plástica", period: "2020 - 2026", desc: "Gestão de rotinas técnicas e auditorias internas." }
+                    ],
+                    education: ["Graduação / Curso Técnico na Área Industrial"],
+                    hardSkills: ["Injeção Plástica", "Controle de Qualidade", "Melhoria Contínua"],
+                    softSkills: ["Organização", "Iniciativa"],
+                    aiBreakdown: {
+                        techScore: 90,
+                        qualityScore: 86,
+                        cultureScore: 88,
+                        highlights: ["Documento externo parseado sem erros", "Sintaxe técnica condizente com a cultura Starplast"],
+                        flags: ["Confirmar pretensão na primeira abordagem"],
+                        executiveSummary: "Candidato indexado via upload manual de RH com excelente aproveitamento de perfil.",
+                        interviewTip: "Aprofundar nos motivos de transição de carreira."
+                    },
+                    notes: [
+                        { author: "Gestor RH", date: new Date().toLocaleString('pt-BR'), text: "Upload manual realizado para teste de OCR de currículo externo." }
+                    ]
+                };
+
+                candidatesData.unshift(newCand);
+                renderCandidatesTable();
+                updateMetricsKPIs();
+                showToast(`Perfil de ${name} adicionado com Score 88%!`, 'success');
+            }, 1200);
+        }
+
+        function getInitials(name) {
+            if (!name) return "ST";
+            const parts = name.split(' ');
+            if (parts.length >= 2) {
+                return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+            }
+            return name.substring(0, 2).toUpperCase();
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+
+            let iconClass = "fa-info-circle text-sky-400";
+            if (type === 'success') iconClass = "fa-check-circle text-emerald-400";
+            if (type === 'warning') iconClass = "fa-exclamation-triangle text-amber-400";
+
+            toast.className = "bg-starplast-navy text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700 flex items-center gap-3 text-xs pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0";
+            toast.innerHTML = `
+                <i class="fa-solid ${iconClass} text-base"></i>
+                <span class="font-medium">${message}</span>
+            `;
+
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+</body>
+</html>
