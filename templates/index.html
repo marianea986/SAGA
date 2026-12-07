@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Banco de Talentos STARPLAST - Portal de Carreiras & Gestão RH</title>
     
     <!-- Tailwind CSS -->
@@ -40,32 +40,24 @@
     </script>
 
     <style>
-        * { box-sizing: border-box; }
-        html, body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f8fafc;
-            max-width: 100%;
-            overflow-x: hidden;
-        }
-        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: #f1f5f9; }
         ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: #f97316; }
-        .no-scrollbar::-webkit-scrollbar { display: none; }
-        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     </style>
 </head>
-<body class="text-slate-800 antialiased selection:bg-starplast-orange selection:text-white flex flex-col min-h-[100dvh]">
+<body class="text-slate-800 antialiased selection:bg-starplast-orange selection:text-white flex flex-col min-h-screen">
 
     <!-- Top Bar Brand Notice -->
-    <div class="bg-starplast-navy text-white text-[11px] sm:text-xs py-2 px-3 sm:px-4 flex flex-wrap justify-between items-center gap-2 border-b border-starplast-orange/70">
-        <div class="flex items-center space-x-2 sm:space-x-4">
-            <span class="flex items-center gap-1.5 font-medium"><i class="fa-solid fa-award text-starplast-orange shrink-0"></i> <span class="truncate">Única Fábrica de Capacetes com ISO 9001:2015</span></span>
+    <div class="bg-starplast-navy text-white text-xs py-2 px-4 flex justify-between items-center border-b border-starplast-orange/70">
+        <div class="flex items-center space-x-4">
+            <span class="flex items-center gap-1.5 font-medium"><i class="fa-solid fa-award text-starplast-orange"></i> Única Fábrica de Capacetes com ISO 9001:2015</span>
             <span class="hidden md:inline text-slate-500">|</span>
             <span class="hidden md:inline text-slate-300"><i class="fa-solid fa-helmet-safety text-starplast-orange mr-1"></i> Marcas: Bieffe • Peels • Fly • Polisport</span>
         </div>
-        <div class="flex items-center space-x-3 text-slate-300 ml-auto">
-            <a href="https://starplast.com.br" target="_blank" class="hover:text-starplast-orange transition flex items-center gap-1 text-[11px] sm:text-xs">
+        <div class="flex items-center space-x-3 text-slate-300">
+            <a href="https://starplast.com.br" target="_blank" class="hover:text-starplast-orange transition flex items-center gap-1 text-xs">
                 <span>Site Oficial Starplast</span>
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
             </a>
@@ -74,34 +66,34 @@
 
     <!-- Main Navigation Bar -->
     <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex flex-col sm:flex-row justify-between items-center py-2.5 sm:py-0 sm:h-20 gap-2.5 sm:gap-0">
-                <div class="flex items-center space-x-3 cursor-pointer w-full sm:w-auto" onclick="switchView('portal')">
-                    <div class="bg-starplast-navy text-white px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg flex items-center justify-center font-extrabold text-lg sm:text-xl tracking-wider shadow-sm border-b-2 border-starplast-orange">
-                        <i class="fa-solid fa-helmet-safety text-starplast-orange text-lg sm:text-xl mr-2"></i>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('portal')">
+                    <div class="bg-starplast-navy text-white px-3.5 py-2 rounded-lg flex items-center justify-center font-extrabold text-xl tracking-wider shadow-sm border-b-2 border-starplast-orange">
+                        <i class="fa-solid fa-helmet-safety text-starplast-orange text-xl mr-2"></i>
                         <span>STAR<span class="text-sky-300 font-light">PLAST</span></span>
                     </div>
-                    <div class="border-l border-slate-300 pl-2.5 sm:pl-3">
-                        <span class="block text-[11px] sm:text-xs font-extrabold uppercase tracking-wider sm:tracking-widest text-starplast-navy">Banco de Talentos</span>
-                        <span class="block text-[10px] sm:text-[11px] text-slate-500 font-medium">Protegendo a Paixão sobre Duas Rodas</span>
+                    <div class="hidden sm:block border-l border-slate-300 pl-3">
+                        <span class="block text-xs font-extrabold uppercase tracking-widest text-starplast-navy">Banco de Talentos</span>
+                        <span class="block text-[11px] text-slate-500 font-medium">Protegendo a Paixão sobre Duas Rodas</span>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-3 sm:flex items-center gap-1.5 sm:gap-3 w-full sm:w-auto">
-                    <button id="btn-view-portal" onclick="switchView('portal')" class="px-2 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 sm:gap-2 bg-starplast-navy text-white shadow-sm">
+                <div class="flex items-center space-x-2 sm:space-x-3">
+                    <button id="btn-view-portal" onclick="switchView('portal')" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-starplast-navy text-white shadow-sm">
                         <i class="fa-solid fa-briefcase text-starplast-orange"></i>
-                        <span class="truncate">Portal de Vagas</span>
+                        <span>Portal de Vagas</span>
                     </button>
 
-                    <button id="btn-cand-account" onclick="openCandidateAuthModal()" class="px-2 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 sm:gap-2 bg-blue-50 text-starplast-navy border border-blue-200 hover:bg-blue-100">
+                    <button id="btn-cand-account" onclick="openCandidateAuthModal()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-blue-50 text-starplast-navy border border-blue-200 hover:bg-blue-100">
                         <i class="fa-solid fa-user-circle text-starplast-orange"></i>
-                        <span id="cand-nav-label" class="truncate">Entrar (Candidato)</span>
+                        <span id="cand-nav-label">Entrar (Candidato)</span>
                     </button>
 
-                    <button id="btn-view-hr" onclick="handleHrTabClick()" class="px-2 sm:px-3.5 py-2 rounded-lg text-[11px] sm:text-sm font-semibold transition flex items-center justify-center gap-1.5 sm:gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300">
+                    <button id="btn-view-hr" onclick="handleHrTabClick()" class="px-3.5 py-2 rounded-lg text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300">
                         <i class="fa-solid fa-lock text-starplast-orange" id="hr-lock-icon"></i>
-                        <span class="truncate">Acesso RH</span>
-                        <span class="hidden md:inline bg-starplast-navy text-white text-[10px] px-1.5 py-0.5 rounded-full uppercase font-bold border border-starplast-orange/50">Restrito</span>
+                        <span>Acesso RH</span>
+                        <span class="bg-starplast-navy text-white text-[10px] px-1.5 py-0.5 rounded-full uppercase font-bold border border-starplast-orange/50">Restrito</span>
                     </button>
                 </div>
             </div>
@@ -109,72 +101,72 @@
     </header>
 
     <!-- Notification Toast Container -->
-    <div id="toast-container" class="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 z-[70] flex flex-col gap-2 sm:max-w-sm pointer-events-none"></div>
+    <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none"></div>
 
     <!-- MAIN CONTENT CONTAINER -->
     <main class="flex-grow">
 
         <!-- ========================================================================= -->
-        <!-- VIEW 1: PORTAL PÚBLICO DE VAGAS                                           -->
+        <!-- VIEW 1: PORTAL DE VAGAS (PÚBLICO E DETALHADO QUANDO LOGADO)               -->
         <!-- ========================================================================= -->
         <section id="view-portal" class="block">
-            <div id="portal-hero-banner" class="bg-gradient-to-br from-starplast-navy via-starplast-blue to-slate-900 text-white py-8 sm:py-14 px-4 relative overflow-hidden border-b-2 border-starplast-orange">
+            <div id="portal-hero-banner" class="bg-gradient-to-br from-starplast-navy via-starplast-blue to-slate-900 text-white py-14 px-4 relative overflow-hidden border-b-2 border-starplast-orange">
                 <div class="absolute inset-0 opacity-10 bg-[radial-gradient(#38bdf8_1px,transparent_1px)] [background-size:20px_20px]"></div>
-                <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-10 items-center">
-                    <div class="lg:col-span-7 space-y-4 sm:space-y-5">
-                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-sky-200 text-[11px] sm:text-xs px-3 py-1.5 rounded-full font-semibold tracking-wide">
-                            <span class="w-2 h-2 rounded-full bg-starplast-orange shrink-0"></span>
+                <div class="max-w-7xl mx-auto relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <div class="lg:col-span-7 space-y-5">
+                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-sky-200 text-xs px-3.5 py-1.5 rounded-full font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-starplast-orange"></span>
                             <span>Líder na Fabricação de Capacetes no Brasil e América Latina</span>
                         </div>
-                        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
                             Revolucionando a Segurança sobre <span class="text-starplast-orange">Duas Rodas</span>
                         </h1>
-                        <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-2xl">
+                        <p class="text-slate-200 text-base leading-relaxed max-w-2xl">
                             Desde 1985, a <strong>STARPLAST</strong> desenvolve capacetes de alta performance para marcas icônicas como <strong>Bieffe, Peels, Fly e Polisport</strong>. Junte-se aos nossos mais de 300 colaboradores nas plantas de Iracemápolis (SP) e Salvador (BA).
                         </p>
 
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 pt-1">
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2">
                             <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3">
-                                <span class="block text-lg sm:text-xl font-extrabold text-white">+300</span>
+                                <span class="block text-xl font-extrabold text-white">+300</span>
                                 <span class="text-[11px] text-sky-200">Colaboradores</span>
                             </div>
                             <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3">
-                                <span class="block text-lg sm:text-xl font-extrabold text-starplast-orange">+1 Milhão</span>
+                                <span class="block text-xl font-extrabold text-starplast-orange">+1 Milhão</span>
                                 <span class="text-[11px] text-sky-200">Capacetes / Ano</span>
                             </div>
                             <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3">
-                                <span class="block text-lg sm:text-xl font-extrabold text-white">02 Plantas</span>
+                                <span class="block text-xl font-extrabold text-white">02 Plantas</span>
                                 <span class="text-[11px] text-sky-200">SP e Bahia</span>
                             </div>
                             <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-xl p-3">
-                                <span class="block text-lg sm:text-xl font-extrabold text-white">ISO 9001</span>
+                                <span class="block text-xl font-extrabold text-white">ISO 9001</span>
                                 <span class="text-[11px] text-sky-200">NBR 7471 & DOT</span>
                             </div>
                         </div>
 
                         <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
                             <span class="text-slate-300 font-medium mr-1">Nossas Marcas:</span>
-                            <span class="px-2.5 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">BIEFFE</span>
-                            <span class="px-2.5 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">PEELS</span>
-                            <span class="px-2.5 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">FLY</span>
-                            <span class="px-2.5 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">POLISPORT</span>
+                            <span class="px-3 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">BIEFFE</span>
+                            <span class="px-3 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">PEELS</span>
+                            <span class="px-3 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">FLY</span>
+                            <span class="px-3 py-1 bg-starplast-dark/70 border border-sky-400/30 rounded-md font-bold tracking-wider text-white">POLISPORT</span>
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 w-full bg-white rounded-2xl p-4 sm:p-6 text-slate-800 shadow-2xl border-t-4 border-starplast-orange">
-                        <div class="bg-starplast-navy text-white rounded-xl p-5 sm:p-6 text-center flex flex-col items-center justify-center space-y-4 border border-sky-800">
-                            <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-starplast-blue border-2 border-starplast-orange flex items-center justify-center text-starplast-orange text-xl sm:text-2xl shadow-inner">
+                    <div class="lg:col-span-5 w-full bg-white rounded-2xl p-6 text-slate-800 shadow-2xl border-t-4 border-starplast-orange">
+                        <div class="bg-starplast-navy text-white rounded-xl p-6 text-center flex flex-col items-center justify-center space-y-4 border border-sky-800">
+                            <div class="w-14 h-14 rounded-full bg-starplast-blue border-2 border-starplast-orange flex items-center justify-center text-starplast-orange text-2xl shadow-inner">
                                 <i class="fa-solid fa-user-lock"></i>
                             </div>
                             <div>
-                                <h3 class="text-base sm:text-lg font-extrabold text-white">Trabalhe Conosco STARPLAST</h3>
+                                <h3 class="text-lg font-extrabold text-white">Trabalhe Conosco STARPLAST</h3>
                                 <p class="text-xs text-slate-300 mt-1.5 leading-relaxed">
-                                    Explore nossas vagas abaixo livremente ou deixe seu currículo no Banco de Talentos. Se enviar foto do currículo impresso, o sistema converte automaticamente em PDF digitado.
+                                    Entre na sua conta para visualizar todos os <strong>requisitos detalhados das vagas</strong> (escolaridade, experiência, modelo de trabalho, idiomas e informática) e enviar seu currículo.
                                 </p>
                             </div>
-                            <button onclick="openCandidateAuthModal()" class="w-full py-3 bg-starplast-blue hover:bg-sky-600 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2 border-b-2 border-starplast-orange">
+                            <button onclick="openCandidateAuthModal()" id="hero-auth-btn" class="w-full py-3 bg-starplast-blue hover:bg-sky-600 text-white font-bold rounded-xl text-sm transition shadow-lg flex items-center justify-center gap-2 border-b-2 border-starplast-orange">
                                 <i class="fa-solid fa-right-to-bracket text-starplast-orange"></i>
-                                <span>Entrar ou Cadastrar Currículo</span>
+                                <span id="hero-auth-btn-label">Entrar ou Cadastrar Currículo</span>
                             </button>
                         </div>
                     </div>
@@ -182,37 +174,37 @@
             </div>
 
             <!-- Job Listings Section -->
-            <div id="featured-jobs-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-12">
+            <div id="featured-jobs-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-12">
                 <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-6 gap-4 border-b border-slate-200 pb-4">
                     <div>
                         <div class="inline-flex items-center gap-1.5 text-xs font-bold text-starplast-blue uppercase tracking-wider mb-1">
                             <span class="w-2 h-2 rounded-full bg-starplast-orange"></span> Oportunidades nas Plantas SP & BA
                         </div>
-                        <h2 class="text-xl sm:text-2xl font-bold text-starplast-navy">Vagas Abertas - Fábrica de Capacetes Starplast</h2>
-                        <p class="text-xs sm:text-sm text-slate-500">Confira as posições disponíveis ou cadastre seu currículo no nosso Banco de Talentos para futuras vagas.</p>
+                        <h2 class="text-2xl font-bold text-starplast-navy">Vagas Abertas - Fábrica de Capacetes Starplast</h2>
+                        <p id="jobs-subtitle-notice" class="text-sm text-slate-500">Faça login para visualizar escolaridade, experiência, modelo de trabalho, idiomas e conhecimentos exigidos em cada vaga.</p>
                     </div>
                     <div class="w-full md:w-80 relative">
-                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
-                        <input type="text" id="job-search-input" onkeyup="syncAndFilterJobs(this.value)" placeholder="Buscar vaga, cargo ou setor..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-base sm:text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-starplast-blue">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-slate-400 text-sm"></i>
+                        <input type="text" id="job-search-input" onkeyup="syncAndFilterJobs(this.value)" placeholder="Buscar vaga, cargo, requisito ou setor..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-starplast-blue">
                     </div>
                 </div>
 
                 <!-- Faixa Permanente: Banco de Talentos para Futuras Vagas -->
-                <div class="mb-6 bg-gradient-to-r from-starplast-navy to-starplast-blue text-white rounded-2xl p-4 sm:p-5 shadow-sm border-l-4 border-starplast-orange flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                <div class="mb-6 bg-gradient-to-r from-starplast-navy to-starplast-blue text-white rounded-2xl p-5 shadow-sm border-l-4 border-starplast-orange flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div class="space-y-1">
                         <span class="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-starplast-orange">
                             <i class="fa-solid fa-folder-plus"></i> Captação Contínua
                         </span>
-                        <h3 class="text-sm sm:text-base font-extrabold">Não encontrou uma vaga aberta para o seu perfil hoje?</h3>
+                        <h3 class="text-base font-extrabold">Não encontrou uma vaga aberta para o seu perfil hoje?</h3>
                         <p class="text-xs text-slate-200">Envie seu currículo mesmo assim! Ele ficará guardado no nosso <strong>Banco de Talentos</strong> para quando surgir uma nova oportunidade.</p>
                     </div>
-                    <button onclick="candidatarVaga('Banco de Talentos (Futuras Vagas)')" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-starplast-orange hover:bg-starplast-orangeDark text-white text-xs font-extrabold rounded-xl transition shadow shrink-0 flex items-center gap-2">
+                    <button onclick="candidatarVaga('Banco de Talentos (Futuras Vagas)')" class="px-4 py-2.5 bg-starplast-orange hover:bg-starplast-orangeDark text-white text-xs font-extrabold rounded-xl transition shadow shrink-0 flex items-center gap-2">
                         <i class="fa-solid fa-file-arrow-up"></i>
                         <span>Deixar Currículo no Banco</span>
                     </button>
                 </div>
 
-                <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6"></div>
+                <div id="jobs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
             </div>
         </section>
 
@@ -220,42 +212,42 @@
         <!-- VIEW 2: ÁREA EXCLUSIVA DO CANDIDATO                                       -->
         <!-- ========================================================================= -->
         <section id="view-candidate" class="hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
                 
-                <div class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-starplast-orange shadow-sm p-4 sm:p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-                    <div class="flex items-center gap-3 sm:gap-4">
-                        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-starplast-navy text-white flex items-center justify-center font-extrabold text-lg sm:text-xl shadow border-2 border-starplast-orange shrink-0">
+                <div class="bg-white rounded-2xl border border-slate-200 border-l-4 border-l-starplast-orange shadow-sm p-6 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="flex items-center gap-4">
+                        <div class="w-14 h-14 rounded-2xl bg-starplast-navy text-white flex items-center justify-center font-extrabold text-xl shadow border-2 border-starplast-orange">
                             <i class="fa-solid fa-user-check text-starplast-orange"></i>
                         </div>
-                        <div class="min-w-0">
-                            <span class="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-starplast-blue bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Painel Exclusivo do Candidato</span>
-                            <h1 class="text-lg sm:text-2xl font-extrabold text-starplast-navy mt-1 truncate">Olá, <span id="logged-cand-name">Candidato</span>!</h1>
-                            <p class="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5 truncate">
-                                <i class="fa-solid fa-envelope text-starplast-orange shrink-0"></i> <span id="logged-cand-email" class="truncate">email@exemplo.com</span>
+                        <div>
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-starplast-blue bg-blue-50 px-2.5 py-0.5 rounded-full border border-blue-200">Painel Exclusivo do Candidato</span>
+                            <h1 class="text-xl sm:text-2xl font-extrabold text-starplast-navy mt-1">Olá, <span id="logged-cand-name">Candidato</span>!</h1>
+                            <p class="text-xs text-slate-500 flex items-center gap-2 mt-0.5">
+                                <i class="fa-solid fa-envelope text-starplast-orange"></i> <span id="logged-cand-email">email@exemplo.com</span>
                             </p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
-                        <button onclick="switchView('portal')" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-xl transition flex items-center justify-center gap-1.5 border border-slate-300">
-                            <i class="fa-solid fa-briefcase text-starplast-navy"></i> <span>Ver Vagas Abertas</span>
+                    <div class="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
+                        <button onclick="switchView('portal')" class="px-3.5 py-2 bg-starplast-blue hover:bg-sky-700 text-white text-xs font-bold rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-briefcase text-starplast-orange"></i> Ver Vagas e Requisitos
                         </button>
-                        <button onclick="toggleCandidateChatbot()" class="px-3 py-2 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center justify-center gap-1.5 border-b-2 border-starplast-orange">
+                        <button onclick="toggleCandidateChatbot()" class="px-4 py-2 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-xl transition shadow-sm flex items-center gap-2 border-b-2 border-starplast-orange">
                             <i class="fa-solid fa-robot text-starplast-orange"></i>
                             <span>Chatbot de Dúvidas</span>
                         </button>
-                        <button onclick="logoutCandidate()" class="col-span-2 sm:col-span-1 px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-xl border border-red-200 transition flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-right-from-bracket"></i> <span>Sair da Conta</span>
+                        <button onclick="logoutCandidate()" class="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-xl border border-red-200 transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sair da Conta
                         </button>
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-start">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                     <div class="lg:col-span-7 space-y-4">
-                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6">
-                            <div class="flex flex-wrap justify-between items-center gap-2 mb-4 pb-3 border-b border-slate-100">
+                        <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
+                            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-100">
                                 <div>
-                                    <h2 class="text-sm sm:text-base font-extrabold text-starplast-navy flex items-center gap-2">
+                                    <h2 class="text-base font-extrabold text-starplast-navy flex items-center gap-2">
                                         <i class="fa-solid fa-timeline text-starplast-orange"></i> Acompanhamento em Tempo Real
                                     </h2>
                                     <p class="text-xs text-slate-500">Veja cada etapa da avaliação do seu currículo pelo RH da Starplast.</p>
@@ -268,8 +260,8 @@
                         </div>
                     </div>
 
-                    <div class="lg:col-span-5 bg-white rounded-2xl p-4 sm:p-6 text-slate-800 shadow-sm border border-slate-200 border-t-4 border-t-starplast-orange">
-                        <h3 class="text-base sm:text-lg font-bold text-starplast-navy mb-1 flex items-center gap-2">
+                    <div class="lg:col-span-5 bg-white rounded-2xl p-6 text-slate-800 shadow-sm border border-slate-200 border-t-4 border-t-starplast-orange">
+                        <h3 class="text-lg font-bold text-starplast-navy mb-1 flex items-center gap-2">
                             <i class="fa-solid fa-cloud-arrow-up text-starplast-orange"></i> Enviar Novo Currículo
                         </h3>
                         <p class="text-xs text-slate-500 mb-4">Conectado como <strong id="form-logged-user" class="text-starplast-navy">Candidato</strong>. Envie seu PDF pronto ou tire fotos do currículo impresso.</p>
@@ -277,23 +269,23 @@
                         <form id="candidate-quick-form" onsubmit="handleCandidateSubmit(event)" class="space-y-3.5">
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
-                                <input type="text" id="cand-name" required placeholder="Ex: Roberto Carlos Silva" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
+                                <input type="text" id="cand-name" required placeholder="Ex: Roberto Carlos Silva" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
                             </div>
                             
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
-                                    <input type="email" id="cand-email" required readonly class="w-full px-3 py-2 border border-slate-200 bg-slate-100 text-slate-600 rounded-lg text-base sm:text-sm focus:outline-none">
+                                    <input type="email" id="cand-email" required readonly class="w-full px-3 py-2 border border-slate-200 bg-slate-100 text-slate-600 rounded-lg text-sm focus:outline-none">
                                 </div>
                                 <div>
                                     <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp *</label>
-                                    <input type="tel" id="cand-phone" required placeholder="(19) 99999-9999" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
+                                    <input type="tel" id="cand-phone" required placeholder="(19) 99999-9999" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
                                 </div>
                             </div>
 
                             <div>
                                 <label class="block text-xs font-semibold text-slate-700 mb-1">Vaga ou Banco de Talentos *</label>
-                                <select id="cand-role" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none bg-white"></select>
+                                <select id="cand-role" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none bg-white"></select>
                             </div>
 
                             <div>
@@ -301,12 +293,12 @@
                                     Currículo Digital (PDF) ou Fotos das Páginas (Frente/Verso) *
                                 </label>
                                 <div class="grid grid-cols-2 gap-2 mb-2">
-                                    <label class="cursor-pointer bg-blue-50 hover:bg-blue-100 text-starplast-navy border border-blue-200 rounded-xl py-2.5 px-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition text-center">
+                                    <label class="cursor-pointer bg-blue-50 hover:bg-blue-100 text-starplast-navy border border-blue-200 rounded-xl py-2.5 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                                         <i class="fa-solid fa-folder-open text-starplast-blue"></i>
                                         <span>Anexar Arquivos</span>
                                         <input type="file" id="cand-file" accept=".pdf,.doc,.docx,.txt,.jpg,.jpeg,.png" multiple class="hidden" onchange="onCandFilesSelected(this)">
                                     </label>
-                                    <button type="button" onclick="abrirCameraApp('candidato')" class="bg-orange-50 hover:bg-orange-100 text-starplast-orangeDark border border-orange-200 rounded-xl py-2.5 px-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                                    <button type="button" onclick="abrirCameraApp('candidato')" class="bg-orange-50 hover:bg-orange-100 text-starplast-orangeDark border border-orange-200 rounded-xl py-2.5 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                                         <i class="fa-solid fa-camera text-starplast-orange"></i>
                                         <span>Tirar Fotos Agora</span>
                                     </button>
@@ -318,7 +310,7 @@
                                 </div>
                             </div>
 
-                            <button type="submit" id="btn-submit-candidate" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-3 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 border-b-2 border-starplast-orange">
+                            <button type="submit" id="btn-submit-candidate" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-2.5 rounded-xl text-sm transition shadow-md flex items-center justify-center gap-2 border-b-2 border-starplast-orange">
                                 <i class="fa-solid fa-paper-plane text-starplast-orange"></i>
                                 <span>Enviar Currículo</span>
                             </button>
@@ -332,83 +324,83 @@
         <!-- VIEW 3: PAINEL RH & GESTÃO                                                -->
         <!-- ========================================================================= -->
         <section id="view-hr" class="hidden">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-6 sm:space-y-8">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
                 
                 <!-- Topo do Painel RH -->
-                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-4 sm:p-6 rounded-2xl border-l-4 border-starplast-orange shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 bg-white p-6 rounded-2xl border-l-4 border-starplast-orange shadow-sm">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <h1 class="text-lg sm:text-2xl font-bold text-starplast-navy">Painel Exclusivo RH - Starplast</h1>
-                            <span class="bg-orange-100 text-starplast-orangeDark text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full font-semibold border border-orange-200 flex items-center gap-1">
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-2xl font-bold text-starplast-navy">Painel Exclusivo RH - Starplast</h1>
+                            <span class="bg-orange-100 text-starplast-orangeDark text-xs px-2.5 py-0.5 rounded-full font-semibold border border-orange-200 flex items-center gap-1">
                                 <span class="w-2 h-2 rounded-full bg-starplast-orange animate-pulse"></span> Acesso Autorizado
                             </span>
                         </div>
                         <p class="text-xs text-slate-500 mt-1">Gerencie candidatos por etapa: Novos, Aprovados, Reprovados e Guardados no Banco de Dados.</p>
                     </div>
 
-                    <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full md:w-auto">
-                        <button onclick="openPortariaModal()" class="px-3 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 shadow-sm">
-                            <i class="fa-solid fa-camera"></i> <span>Portaria (PDF)</span>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <button onclick="openPortariaModal()" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg transition flex items-center gap-1.5 shadow-sm">
+                            <i class="fa-solid fa-camera"></i> Portaria (Digitalizar em PDF)
                         </button>
-                        <button onclick="toggleAiAssistantDrawer()" class="px-3 py-2 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 shadow-sm border-b-2 border-starplast-orange">
+                        <button onclick="toggleAiAssistantDrawer()" class="px-4 py-2 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-lg transition flex items-center gap-2 shadow-sm border-b-2 border-starplast-orange">
                             <i class="fa-solid fa-comments text-sm text-starplast-orange"></i>
                             <span>Chatbot RH</span>
                         </button>
-                        <button onclick="logoutHr()" class="col-span-2 sm:col-span-1 px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-lg transition flex items-center justify-center gap-1.5 border border-red-200">
-                            <i class="fa-solid fa-right-from-bracket"></i> <span>Sair do RH</span>
+                        <button onclick="logoutHr()" class="px-3.5 py-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold rounded-lg transition flex items-center gap-1.5 border border-red-200">
+                            <i class="fa-solid fa-right-from-bracket"></i> Sair do RH
                         </button>
                     </div>
                 </div>
 
                 <!-- KPIs Cards -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-xs font-medium text-slate-500">Total de Currículos</span>
                             <div class="p-2 bg-blue-50 text-starplast-blue rounded-lg"><i class="fa-solid fa-users text-sm"></i></div>
                         </div>
-                        <div id="kpi-total" class="text-xl sm:text-2xl font-extrabold text-slate-800">0</div>
+                        <div id="kpi-total" class="text-2xl font-extrabold text-slate-800">0</div>
                         <span class="text-[11px] text-emerald-600 font-medium"><i class="fa-solid fa-arrow-trend-up"></i> Banco Atualizado</span>
                     </div>
 
-                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-xs font-medium text-slate-500">Aprovados RH</span>
                             <div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg"><i class="fa-solid fa-user-check text-sm"></i></div>
                         </div>
-                        <div id="kpi-approved" class="text-xl sm:text-2xl font-extrabold text-emerald-700">0</div>
+                        <div id="kpi-approved" class="text-2xl font-extrabold text-emerald-700">0</div>
                         <span class="text-[11px] text-emerald-600 font-medium">Selecionados para contratação</span>
                     </div>
 
-                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-xs font-medium text-slate-500">Guardados no Banco</span>
                             <div class="p-2 bg-sky-50 text-starplast-blue rounded-lg"><i class="fa-solid fa-bookmark text-sm"></i></div>
                         </div>
-                        <div id="kpi-bank" class="text-xl sm:text-2xl font-extrabold text-starplast-navy">0</div>
+                        <div id="kpi-bank" class="text-2xl font-extrabold text-starplast-navy">0</div>
                         <span class="text-[11px] text-slate-500">Disponíveis para futuras vagas</span>
                     </div>
 
-                    <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 shadow-sm">
+                    <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm">
                         <div class="flex justify-between items-start mb-2">
                             <span class="text-xs font-medium text-slate-500">Vagas Ativas</span>
                             <div class="p-2 bg-amber-50 text-amber-600 rounded-lg"><i class="fa-solid fa-briefcase text-sm"></i></div>
                         </div>
-                        <div id="kpi-jobs" class="text-xl sm:text-2xl font-extrabold text-slate-800">5</div>
+                        <div id="kpi-jobs" class="text-2xl font-extrabold text-slate-800">5</div>
                         <span class="text-[11px] text-slate-500">Plantas SP & BA</span>
                     </div>
                 </div>
 
                 <!-- Active Jobs Management Strip -->
-                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
                     <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 mb-4 pb-3 border-b border-slate-100">
                         <div>
-                            <h3 class="text-sm sm:text-base font-extrabold text-starplast-navy flex items-center gap-2">
+                            <h3 class="text-base font-extrabold text-starplast-navy flex items-center gap-2">
                                 <i class="fa-solid fa-briefcase text-starplast-orange"></i> Vagas Publicadas no Portal
                             </h3>
-                            <p class="text-xs text-slate-500">Cadastre novas oportunidades ou exclua vagas encerradas do portal de carreiras.</p>
+                            <p class="text-xs text-slate-500">Cadastre novas oportunidades com requisitos completos ou exclua vagas encerradas.</p>
                         </div>
-                        <button onclick="openNewJobModal()" class="w-full sm:w-auto justify-center px-4 py-2.5 bg-starplast-orange hover:bg-starplast-orangeDark text-white text-xs font-extrabold rounded-xl flex items-center gap-2 transition shadow-md hover:shadow-lg border-b-2 border-starplast-navy shrink-0">
+                        <button onclick="openNewJobModal()" class="px-4 py-2.5 bg-starplast-orange hover:bg-starplast-orangeDark text-white text-xs font-extrabold rounded-xl flex items-center gap-2 transition shadow-md hover:shadow-lg border-b-2 border-starplast-navy shrink-0">
                             <i class="fa-solid fa-circle-plus text-sm"></i>
                             <span>Cadastrar Vaga</span>
                         </button>
@@ -419,56 +411,56 @@
                 <!-- Candidate Filter & Categorized Areas Section -->
                 <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
                     <!-- ABAS SEPARADAS POR DECISÃO DO RH -->
-                    <div class="bg-slate-100 px-3 sm:px-5 pt-3 sm:pt-4 border-b border-slate-200 flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar flex-nowrap whitespace-nowrap">
-                        <button type="button" id="hr-tab-Em Análise" onclick="selecionarAbaRh('Em Análise')" class="px-3.5 py-2.5 rounded-t-xl text-xs font-extrabold transition flex items-center gap-2 bg-white text-starplast-navy border-t-2 border-starplast-orange shadow-sm shrink-0">
+                    <div class="bg-slate-100 px-5 pt-4 border-b border-slate-200 flex flex-wrap items-center gap-2">
+                        <button type="button" id="hr-tab-Em Análise" onclick="selecionarAbaRh('Em Análise')" class="px-4 py-2.5 rounded-t-xl text-xs font-extrabold transition flex items-center gap-2 bg-white text-starplast-navy border-t-2 border-starplast-orange shadow-sm">
                             <i class="fa-solid fa-clock text-amber-500"></i>
                             <span>Novos / Em Análise</span>
                             <span id="count-tab-analise" class="px-2 py-0.5 rounded-full text-[10px] bg-amber-100 text-amber-800">0</span>
                         </button>
 
-                        <button type="button" id="hr-tab-Aprovado" onclick="selecionarAbaRh('Aprovado')" class="px-3.5 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 shrink-0">
+                        <button type="button" id="hr-tab-Aprovado" onclick="selecionarAbaRh('Aprovado')" class="px-4 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60">
                             <i class="fa-solid fa-circle-check text-emerald-600"></i>
                             <span>Aprovados</span>
                             <span id="count-tab-aprovados" class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-100 text-emerald-800">0</span>
                         </button>
 
-                        <button type="button" id="hr-tab-Reprovado" onclick="selecionarAbaRh('Reprovado')" class="px-3.5 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 shrink-0">
+                        <button type="button" id="hr-tab-Reprovado" onclick="selecionarAbaRh('Reprovado')" class="px-4 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60">
                             <i class="fa-solid fa-circle-xmark text-red-600"></i>
                             <span>Reprovados</span>
                             <span id="count-tab-reprovados" class="px-2 py-0.5 rounded-full text-[10px] bg-red-100 text-red-800">0</span>
                         </button>
 
-                        <button type="button" id="hr-tab-Banco de Talentos" onclick="selecionarAbaRh('Banco de Talentos')" class="px-3.5 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 shrink-0">
+                        <button type="button" id="hr-tab-Banco de Talentos" onclick="selecionarAbaRh('Banco de Talentos')" class="px-4 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60">
                             <i class="fa-solid fa-database text-starplast-blue"></i>
                             <span>Guardados no Banco de Dados</span>
                             <span id="count-tab-banco" class="px-2 py-0.5 rounded-full text-[10px] bg-blue-100 text-starplast-navy">0</span>
                         </button>
 
-                        <button type="button" id="hr-tab-Todos" onclick="selecionarAbaRh('Todos')" class="px-3.5 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 sm:ml-auto shrink-0">
+                        <button type="button" id="hr-tab-Todos" onclick="selecionarAbaRh('Todos')" class="px-4 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 ml-auto">
                             <i class="fa-solid fa-layer-group text-slate-500"></i>
                             <span>Todos</span>
                             <span id="count-tab-todos" class="px-2 py-0.5 rounded-full text-[10px] bg-slate-200 text-slate-700">0</span>
                         </button>
                     </div>
 
-                    <div class="p-4 sm:p-5 border-b border-slate-200 bg-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                    <div class="p-5 border-b border-slate-200 bg-white flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                         <div>
-                            <h3 id="hr-area-titulo" class="text-sm sm:text-base font-bold text-starplast-navy flex items-center gap-2">
+                            <h3 id="hr-area-titulo" class="text-base font-bold text-starplast-navy flex items-center gap-2">
                                 <i class="fa-solid fa-list-check text-starplast-orange"></i> Currículos Aguardando Triagem
                             </h3>
                             <p id="hr-area-subtitulo" class="text-xs text-slate-500">Analise o perfil, aprove, reprove ou guarde no banco de dados para futuras vagas.</p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto">
-                            <input type="text" id="hr-search-input" onkeyup="renderCandidatesTable()" placeholder="Buscar candidato, vaga ou habilidade..." class="px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-xs focus:ring-2 focus:ring-starplast-blue focus:outline-none w-full sm:w-64">
-                            <button onclick="loadHrCandidaturas()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold border border-slate-300 transition flex items-center justify-center gap-1.5">
-                                <i class="fa-solid fa-rotate"></i> <span>Atualizar</span>
+                        <div class="flex flex-wrap items-center gap-2 w-full md:w-auto">
+                            <input type="text" id="hr-search-input" onkeyup="renderCandidatesTable()" placeholder="Buscar candidato, vaga ou habilidade..." class="px-3 py-2 border border-slate-300 rounded-lg text-xs focus:ring-2 focus:ring-starplast-blue focus:outline-none w-full sm:w-64">
+                            <button onclick="loadHrCandidaturas()" class="px-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-bold border border-slate-300 transition">
+                                <i class="fa-solid fa-rotate"></i> Atualizar
                             </button>
                         </div>
                     </div>
 
                     <div class="overflow-x-auto">
-                        <table class="w-full text-left border-collapse min-w-[680px]">
+                        <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-slate-50 text-slate-600 text-[11px] uppercase tracking-wider border-b border-slate-200">
                                     <th class="py-3 px-4">Candidato</th>
@@ -489,7 +481,7 @@
 
     <!-- Footer -->
     <footer class="bg-starplast-dark text-slate-400 text-xs py-6 px-4 border-t border-slate-800 mt-auto">
-        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3 text-center sm:text-left">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-3">
             <div>
                 <span class="font-bold text-white">STARPLAST INDÚSTRIA DE PLÁSTICOS LTDA</span> • Banco de Talentos & Recrutamento 100% Local (LGPD)
             </div>
@@ -505,10 +497,10 @@
 
     <!-- MODAL 1: LOGIN / CADASTRO CANDIDATO -->
     <div id="modal-cand-auth" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-t-4 border-starplast-orange max-h-[92dvh] overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-starplast-orange">
             <div class="flex justify-between items-center mb-4 pb-2 border-b border-slate-100">
                 <h3 class="text-base font-extrabold text-starplast-navy" id="auth-modal-title">Acesso do Candidato</h3>
-                <button onclick="closeCandidateAuthModal()" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="closeCandidateAuthModal()" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
             <div class="flex bg-slate-100 p-1 rounded-xl mb-4 text-xs font-bold">
@@ -519,17 +511,17 @@
             <form id="form-cand-auth" onsubmit="submitCandAuth(event)" class="space-y-3">
                 <div id="auth-name-group" class="hidden">
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo *</label>
-                    <input type="text" id="auth-cand-name" placeholder="Seu nome completo" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-base sm:text-sm">
+                    <input type="text" id="auth-cand-name" placeholder="Seu nome completo" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail *</label>
-                    <input type="email" id="auth-cand-email" required placeholder="seu@email.com" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-base sm:text-sm">
+                    <input type="email" id="auth-cand-email" required placeholder="seu@email.com" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Senha *</label>
-                    <input type="password" id="auth-cand-pass" required placeholder="••••••••" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-base sm:text-sm">
+                    <input type="password" id="auth-cand-pass" required placeholder="••••••••" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                 </div>
-                <button type="submit" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-3 rounded-xl text-sm transition border-b-2 border-starplast-orange">
+                <button type="submit" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-2.5 rounded-xl text-sm transition border-b-2 border-starplast-orange">
                     Continuar
                 </button>
             </form>
@@ -538,24 +530,24 @@
 
     <!-- MODAL 2: LOGIN RH -->
     <div id="modal-hr-login" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-sm w-full p-5 sm:p-6 shadow-2xl border-t-4 border-starplast-orange max-h-[92dvh] overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border-t-4 border-starplast-orange">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-100">
                 <h3 class="text-base font-extrabold text-starplast-navy flex items-center gap-2">
                     <i class="fa-solid fa-shield-halved text-starplast-orange"></i> Acesso Restrito RH
                 </h3>
-                <button onclick="document.getElementById('modal-hr-login').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="document.getElementById('modal-hr-login').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <p class="text-xs text-slate-500 mb-4">Área exclusiva para a equipe de Recursos Humanos da STARPLAST. Insira suas credenciais corporativas.</p>
             <form id="form-hr-login" onsubmit="submitHrLogin(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Corporativo RH *</label>
-                    <input type="email" id="hr-email-input" required autocomplete="off" placeholder="Digite o e-mail do RH" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-base sm:text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
+                    <input type="email" id="hr-email-input" required autocomplete="off" placeholder="Digite o e-mail do RH" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
                 </div>
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Senha de Acesso *</label>
-                    <input type="password" id="hr-password-input" required placeholder="••••••••" class="w-full px-3 py-2.5 border border-slate-300 rounded-lg text-base sm:text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
+                    <input type="password" id="hr-password-input" required placeholder="••••••••" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-starplast-blue focus:outline-none">
                 </div>
-                <button type="submit" id="btn-hr-login-submit" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-3 rounded-xl text-sm transition border-b-2 border-starplast-orange">
+                <button type="submit" id="btn-hr-login-submit" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-2.5 rounded-xl text-sm transition border-b-2 border-starplast-orange">
                     Entrar no Painel RH
                 </button>
             </form>
@@ -563,18 +555,18 @@
     </div>
 
     <!-- MODAL 3: DETALHES / PDF DIGITALIZADO, RESUMO, PONTOS POSITIVOS/NEGATIVOS E DECISÃO DO RH -->
-    <div id="modal-cand-detail" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-4xl w-full p-4 sm:p-6 shadow-2xl border-t-4 border-starplast-orange max-h-[92dvh] overflow-y-auto">
-            <div class="flex justify-between items-start mb-4 pb-3 border-b border-slate-200 gap-2">
-                <div class="min-w-0">
-                    <h3 class="text-base sm:text-lg font-extrabold text-starplast-navy truncate" id="det-nome">Nome do Candidato</h3>
-                    <p class="text-xs text-slate-500 break-words" id="det-info">Vaga • Contato</p>
+    <div id="modal-cand-detail" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-4xl w-full p-6 shadow-2xl border-t-4 border-starplast-orange max-h-[92vh] overflow-y-auto">
+            <div class="flex justify-between items-start mb-4 pb-3 border-b border-slate-200">
+                <div>
+                    <h3 class="text-lg font-extrabold text-starplast-navy" id="det-nome">Nome do Candidato</h3>
+                    <p class="text-xs text-slate-500" id="det-info">Vaga • Contato</p>
                 </div>
-                <button onclick="document.getElementById('modal-cand-detail').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 p-1 shrink-0"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="document.getElementById('modal-cand-detail').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark text-lg"></i></button>
             </div>
 
             <div class="space-y-4">
-                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-3.5 sm:p-4 space-y-3">
+                <div class="bg-blue-50/70 border border-blue-200 rounded-xl p-4 space-y-3">
                     <div>
                         <span class="text-xs font-extrabold text-starplast-navy flex items-center gap-1.5 mb-1">
                             <i class="fa-solid fa-file-lines text-starplast-orange"></i> Resumo do Currículo:
@@ -611,10 +603,23 @@
                     <pre id="det-texto" class="mt-2 bg-slate-900 text-slate-100 p-3.5 rounded-xl text-xs whitespace-pre-wrap max-h-44 overflow-y-auto font-sans leading-relaxed"></pre>
                 </details>
 
-                <!-- Decisão RH -->
-                <div class="bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200 space-y-3">
-                    <span class="block text-xs font-bold text-starplast-navy">Decisão & Parecer para o Candidato:</span>
-                    <textarea id="det-msg-rh" rows="2" placeholder="Escreva uma mensagem de retorno para o candidato..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-xs"></textarea>
+                <!-- Decisão RH com Mensagens Prontas -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 space-y-3">
+                    <div class="flex flex-wrap justify-between items-center gap-2">
+                        <span class="text-xs font-bold text-starplast-navy">Decisão & Parecer para o Candidato:</span>
+                        <div class="flex flex-wrap gap-1.5">
+                            <button type="button" onclick="preencherMensagemPadraoRh('Aprovado')" class="px-2.5 py-1 bg-emerald-100 hover:bg-emerald-200 text-emerald-800 rounded-md text-[11px] font-bold transition">
+                                + Texto Aprovado
+                            </button>
+                            <button type="button" onclick="preencherMensagemPadraoRh('Banco de Talentos')" class="px-2.5 py-1 bg-blue-100 hover:bg-blue-200 text-starplast-navy rounded-md text-[11px] font-bold transition">
+                                + Texto Banco
+                            </button>
+                            <button type="button" onclick="preencherMensagemPadraoRh('Reprovado')" class="px-2.5 py-1 bg-red-100 hover:bg-red-200 text-red-800 rounded-md text-[11px] font-bold transition">
+                                + Texto Reprovado
+                            </button>
+                        </div>
+                    </div>
+                    <textarea id="det-msg-rh" rows="3" placeholder="Se deixar em branco, o sistema enviará automaticamente a mensagem padrão da decisão escolhida..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-xs"></textarea>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                         <button type="button" onclick="enviarDecisaoRh('Aprovado')" class="py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-lg text-xs transition flex items-center justify-center gap-1.5">
                             <i class="fa-solid fa-check"></i> Mover para Aprovados
@@ -631,38 +636,66 @@
         </div>
     </div>
 
-    <!-- MODAL 4: CADASTRAR VAGA RH -->
+    <!-- MODAL 4: CADASTRAR VAGA RH (COM REQUISITOS COMPLETOS) -->
     <div id="modal-new-job" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-t-4 border-starplast-orange max-h-[92dvh] overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border-t-4 border-starplast-orange max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-100">
                 <h3 class="text-base font-extrabold text-starplast-navy flex items-center gap-2">
-                    <i class="fa-solid fa-circle-plus text-starplast-orange"></i> Cadastrar Nova Vaga
+                    <i class="fa-solid fa-circle-plus text-starplast-orange"></i> Cadastrar Nova Vaga com Requisitos
                 </h3>
-                <button onclick="document.getElementById('modal-new-job').classList.add('hidden')" class="text-slate-400 hover:text-slate-700 p-1"><i class="fa-solid fa-xmark text-lg"></i></button>
+                <button onclick="document.getElementById('modal-new-job').classList.add('hidden')" class="text-slate-400 hover:text-slate-700"><i class="fa-solid fa-xmark"></i></button>
             </div>
             <form id="form-new-job" onsubmit="submitNewJob(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Título da Vaga *</label>
-                    <input type="text" id="new-job-title" required placeholder="Ex: Técnico em Manutenção Industrial" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm">
+                    <input type="text" id="new-job-title" required placeholder="Ex: Técnico em Manutenção Industrial" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Planta / Unidade *</label>
-                        <select id="new-job-loc" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm bg-white">
+                        <select id="new-job-loc" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
                             <option value="Iracemápolis - SP">Iracemápolis - SP</option>
                             <option value="Salvador - BA">Salvador - BA</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Área *</label>
-                        <input type="text" id="new-job-dept" required placeholder="Ex: Produção" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm">
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Área / Setor *</label>
+                        <input type="text" id="new-job-dept" required placeholder="Ex: Produção" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Modelo de Trabalho *</label>
+                        <select id="new-job-modalidade" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white">
+                            <option value="Presencial">Presencial</option>
+                            <option value="Híbrido">Híbrido</option>
+                            <option value="Remoto">Remoto</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Escolaridade Exigida *</label>
+                        <input type="text" id="new-job-escolaridade" required placeholder="Ex: Ensino Médio Completo / Técnico" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Experiência Necessária *</label>
+                        <input type="text" id="new-job-experiencia" required placeholder="Ex: Mínimo 1 ano na função" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Idiomas Necessários *</label>
+                        <input type="text" id="new-job-idiomas" required placeholder="Ex: Português nativo (Inglês desejável)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Conhecimento em Informática *</label>
+                        <input type="text" id="new-job-informatica" required placeholder="Ex: Pacote Office básico / ERP" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                     </div>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição Resumida *</label>
-                    <textarea id="new-job-desc" rows="2" required placeholder="Principais atividades e requisitos..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm"></textarea>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">Descrição das Atividades *</label>
+                    <textarea id="new-job-desc" rows="2" required placeholder="Principais atividades e responsabilidades..." class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm"></textarea>
                 </div>
-                <button type="submit" class="w-full bg-starplast-orange hover:bg-starplast-orangeDark text-white font-bold py-3 rounded-xl text-sm transition shadow">
+                <button type="submit" class="w-full bg-starplast-orange hover:bg-starplast-orangeDark text-white font-bold py-2.5 rounded-xl text-sm transition shadow">
                     Publicar Vaga no Portal
                 </button>
             </form>
@@ -671,12 +704,12 @@
 
     <!-- MODAL 5: DIGITALIZAÇÃO PORTARIA -->
     <div id="modal-portaria" class="fixed inset-0 bg-slate-900/70 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-2xl border-t-4 border-emerald-600 max-h-[92dvh] overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-t-4 border-emerald-600 max-h-[92vh] overflow-y-auto">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-100">
                 <h3 class="text-base font-extrabold text-starplast-navy flex items-center gap-2">
                     <i class="fa-solid fa-camera text-emerald-600"></i> Digitalizar Currículo Físico (Portaria)
                 </h3>
-                <button onclick="closePortariaModal()" class="text-slate-400 hover:text-slate-700 p-1">
+                <button onclick="closePortariaModal()" class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -687,27 +720,27 @@
             <form id="form-portaria" onsubmit="enviarCurriculoPortaria(event)" class="space-y-3">
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1">Nome do Candidato *</label>
-                    <input type="text" id="port-nome" required placeholder="Ex: João da Silva (Portaria)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm">
+                    <input type="text" id="port-nome" required placeholder="Ex: João da Silva (Portaria)" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                 </div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2">
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone (Opcional)</label>
-                        <input type="text" id="port-tel" placeholder="(19) 99999-0000" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm">
+                        <input type="text" id="port-tel" placeholder="(19) 99999-0000" class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Vaga ou Banco *</label>
-                        <select id="port-vaga" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-base sm:text-sm bg-white"></select>
+                        <select id="port-vaga" required class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm bg-white"></select>
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-700 mb-1.5">Páginas do Currículo Impresso *</label>
                     <div class="grid grid-cols-2 gap-2 mb-2">
-                        <button type="button" onclick="abrirCameraApp('portaria')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 px-2.5 text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
+                        <button type="button" onclick="abrirCameraApp('portaria')" class="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl py-2.5 px-3 text-xs font-bold flex items-center justify-center gap-1.5 shadow-sm transition">
                             <i class="fa-solid fa-camera"></i>
                             <span>Tirar Fotos Agora</span>
                         </button>
-                        <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl py-2.5 px-2.5 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                        <label class="cursor-pointer bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 rounded-xl py-2.5 px-3 text-xs font-bold flex items-center justify-center gap-1.5 transition">
                             <i class="fa-solid fa-images"></i>
                             <span>Anexar Fotos</span>
                             <input type="file" id="port-foto" accept=".jpg,.jpeg,.png" multiple class="hidden" onchange="onPortFilesSelected(this)">
@@ -720,7 +753,7 @@
                     </div>
                 </div>
 
-                <button type="submit" id="btn-port-submit" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-3 rounded-xl text-sm transition shadow flex items-center justify-center gap-2 mt-2 border-b-2 border-emerald-500">
+                <button type="submit" id="btn-port-submit" class="w-full bg-starplast-navy hover:bg-starplast-blue text-white font-bold py-2.5 rounded-xl text-sm transition shadow flex items-center justify-center gap-2 mt-2 border-b-2 border-emerald-500">
                     <i class="fa-solid fa-file-pdf text-emerald-400"></i>
                     <span>Transcrever para PDF e Enviar</span>
                 </button>
@@ -729,13 +762,13 @@
     </div>
 
     <!-- MODAL 6: CÂMERA AO VIVO DENTRO DO APLICATIVO -->
-    <div id="modal-camera-live" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-3 sm:p-4">
-        <div class="bg-white rounded-2xl max-w-lg w-full p-4 sm:p-5 shadow-2xl border-t-4 border-starplast-orange max-h-[95dvh] overflow-y-auto">
+    <div id="modal-camera-live" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 shadow-2xl border-t-4 border-starplast-orange">
             <div class="flex justify-between items-center mb-3 pb-2 border-b border-slate-100">
-                <h3 class="text-sm sm:text-base font-extrabold text-starplast-navy flex items-center gap-2">
+                <h3 class="text-base font-extrabold text-starplast-navy flex items-center gap-2">
                     <i class="fa-solid fa-camera text-starplast-orange"></i> Câmera STARPLAST — Capturar Páginas
                 </h3>
-                <button onclick="fecharCameraApp()" class="text-slate-400 hover:text-slate-700 p-1">
+                <button onclick="fecharCameraApp()" class="text-slate-400 hover:text-slate-700">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
             </div>
@@ -773,26 +806,29 @@
         </div>
     </div>
 
-    <!-- DRAWER / JANELA INTERATIVA DO CHATBOT (TELA CHEIA 100dvh NO CELULAR / FLUTUANTE NO COMPUTADOR) -->
-    <div id="chatbot-drawer" class="fixed inset-0 sm:inset-auto sm:bottom-4 sm:right-4 z-[65] hidden w-full h-[100dvh] sm:h-[460px] sm:w-96 bg-white sm:rounded-2xl shadow-2xl border-0 sm:border sm:border-slate-200 border-t-4 border-t-starplast-orange overflow-hidden flex flex-col">
-        <div class="bg-starplast-navy text-white px-4 py-3.5 sm:py-3 flex justify-between items-center shrink-0">
-            <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-robot text-starplast-orange text-base"></i>
+    <!-- DRAWER / JANELA INTERATIVA DO CHATBOT (CANDIDATO E RH) -->
+    <div id="chatbot-drawer" class="fixed bottom-4 right-4 z-[65] hidden w-full max-w-sm bg-white rounded-2xl shadow-2xl border border-slate-200 border-t-4 border-t-starplast-orange overflow-hidden flex flex-col">
+        <div class="bg-starplast-navy text-white px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-robot text-starplast-orange"></i>
                 <div>
-                    <div id="chatbot-title" class="text-sm sm:text-xs font-extrabold">Assistente STARPLAST</div>
-                    <div id="chatbot-subtitle" class="text-[11px] sm:text-[10px] text-sky-200">IA Local • 100% Privado</div>
+                    <div id="chatbot-title" class="text-xs font-extrabold">Assistente STARPLAST</div>
+                    <div id="chatbot-subtitle" class="text-[10px] text-sky-200">IA Local • 100% Privado</div>
                 </div>
             </div>
-            <button type="button" onclick="fecharChatbotDrawer()" class="text-slate-300 hover:text-white p-1.5 rounded-lg hover:bg-white/10 transition">
-                <i class="fa-solid fa-xmark text-lg sm:text-base"></i>
+            <button type="button" onclick="fecharChatbotDrawer()" class="text-slate-300 hover:text-white">
+                <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
-        <div id="chatbot-messages" class="p-3.5 flex-1 overflow-y-auto space-y-2.5 bg-slate-50 text-sm sm:text-xs"></div>
+        <div id="chatbot-messages" class="p-3.5 h-64 overflow-y-auto space-y-2.5 bg-slate-50 text-xs"></div>
 
-        <form onsubmit="enviarMensagemChatbot(event)" class="p-3 sm:p-2.5 bg-white border-t border-slate-200 flex gap-2 shrink-0">
-            <input type="text" id="chatbot-input" required placeholder="Digite sua pergunta..." class="flex-1 min-w-0 px-3.5 py-2.5 sm:py-2 border border-slate-300 rounded-xl text-base sm:text-xs focus:outline-none focus:ring-2 focus:ring-starplast-blue">
-            <button type="submit" id="chatbot-send-btn" class="px-4 py-2.5 sm:px-3.5 sm:py-2 bg-starplast-orange hover:bg-starplast-orangeDark text-white rounded-xl text-sm sm:text-xs font-bold transition shrink-0">
+        <!-- Sugestões Rápidas Clicáveis -->
+        <div id="chatbot-quick-chips" class="px-3 py-2 bg-slate-100 border-t border-slate-200 flex gap-1.5 overflow-x-auto"></div>
+
+        <form onsubmit="enviarMensagemChatbot(event)" class="p-2.5 bg-white border-t border-slate-200 flex gap-2">
+            <input type="text" id="chatbot-input" required placeholder="Digite sua pergunta..." class="flex-1 px-3 py-2 border border-slate-300 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-starplast-blue">
+            <button type="submit" id="chatbot-send-btn" class="px-3.5 py-2 bg-starplast-orange hover:bg-starplast-orangeDark text-white rounded-xl text-xs font-bold transition">
                 <i class="fa-solid fa-paper-plane"></i>
             </button>
         </form>
@@ -803,11 +839,71 @@
     <!-- ========================================================================= -->
     <script>
         let vagasAbertas = [
-            { id: 1, titulo: "Engenheiro de Desenvolvimento de Capacetes", local: "Iracemápolis - SP", area: "Engenharia P&D", tipo: "CLT • Presencial", desc: "Desenvolvimento estrutural de cascos, modelagem SolidWorks e homologação de segurança." },
-            { id: 2, titulo: "Analista de Laboratório e Ensaios (NBR 7471)", local: "Iracemápolis - SP", area: "Qualidade & Testes", tipo: "CLT • Presencial", desc: "Execução de ensaios de impacto, penetração e retenção conforme NBR 7471 e normas DOT." },
-            { id: 3, titulo: "Operador de Injeção de Cascos Termoplásticos", local: "Iracemápolis - SP", area: "Produção Industrial", tipo: "CLT • Turnos", desc: "Operação de injetoras termoplásticas de alta precisão para linha Bieffe e Peels." },
-            { id: 4, titulo: "Designer Gráfico & Grafismo de Capacetes", local: "Iracemápolis - SP", area: "Design & Criação", tipo: "CLT • Híbrido", desc: "Criação de decais, pinturas especiais e identidade visual para linhas off-road e street." },
-            { id: 5, titulo: "Supervisor de Qualidade (ISO 9001:2015)", local: "Salvador - BA", area: "Gestão da Qualidade", tipo: "CLT • Presencial", desc: "Auditoria interna ISO 9001:2015, controle de indicadores fabris e melhoria contínua." }
+            {
+                id: 1,
+                titulo: "Engenheiro de Desenvolvimento de Capacetes",
+                local: "Iracemápolis - SP",
+                area: "Engenharia P&D",
+                tipo: "CLT",
+                modalidade: "Presencial",
+                escolaridade: "Ensino Superior Completo em Engenharia Mecânica, Produção ou Materiais",
+                experiencia: "Mínimo 2 anos em desenvolvimento de produtos plásticos ou automotivos",
+                idiomas: "Inglês Intermediário/Avançado (leitura de normas técnicas e fornecedores)",
+                informatica: "SolidWorks 3D avançado, AutoCAD e Pacote Office (Excel intermediário)",
+                desc: "Desenvolvimento estrutural de cascos, modelagem SolidWorks e homologação de segurança."
+            },
+            {
+                id: 2,
+                titulo: "Analista de Laboratório e Ensaios (NBR 7471)",
+                local: "Iracemápolis - SP",
+                area: "Qualidade & Testes",
+                tipo: "CLT",
+                modalidade: "Presencial",
+                escolaridade: "Técnico em Plásticos, Química, Qualidade ou Superior cursando",
+                experiencia: "1 ano em laboratório industrial, metrologia ou controle de qualidade",
+                idiomas: "Inglês Técnico Básico (leitura de manuais e normas DOT/ECE)",
+                informatica: "Excel intermediário (gráficos e relatórios de ensaios) e sistemas de qualidade",
+                desc: "Execução de ensaios de impacto, penetração e retenção conforme NBR 7471 e normas DOT."
+            },
+            {
+                id: 3,
+                titulo: "Operador de Injeção de Cascos Termoplásticos",
+                local: "Iracemápolis - SP",
+                area: "Produção Industrial",
+                tipo: "CLT • Turnos",
+                modalidade: "Presencial",
+                escolaridade: "Ensino Médio Completo (Curso de Operação de Injetoras é diferencial)",
+                experiencia: "6 meses a 1 ano na operação de injetoras plásticas ou linha de produção",
+                idiomas: "Português nativo",
+                informatica: "Conhecimento básico em painéis digitais de máquina (IHM) e apontamento",
+                desc: "Operação de injetoras termoplásticas de alta precisão para linha Bieffe e Peels."
+            },
+            {
+                id: 4,
+                titulo: "Designer Gráfico & Grafismo de Capacetes",
+                local: "Iracemápolis - SP",
+                area: "Design & Criação",
+                tipo: "CLT",
+                modalidade: "Híbrido",
+                escolaridade: "Superior Completo ou Tecnólogo em Design Gráfico, Design de Produto ou Artes",
+                experiencia: "2 anos com ilustração vetorial, fechamento de arquivo e arte final",
+                idiomas: "Inglês Básico/Intermediário para pesquisa de tendências globais",
+                informatica: "Adobe Illustrator, Photoshop e CorelDRAW avançados (modelagem 3D é diferencial)",
+                desc: "Criação de decais, pinturas especiais e identidade visual para linhas off-road e street."
+            },
+            {
+                id: 5,
+                titulo: "Supervisor de Qualidade (ISO 9001:2015)",
+                local: "Salvador - BA",
+                area: "Gestão da Qualidade",
+                tipo: "CLT",
+                modalidade: "Presencial",
+                escolaridade: "Ensino Superior Completo em Engenharia de Produção, Administração ou Qualidade",
+                experiencia: "3 anos em liderança de qualidade industrial e auditorias ISO 9001:2015",
+                idiomas: "Inglês Técnico Intermediário",
+                informatica: "Pacote Office avançado, Power BI, ferramentas da qualidade (FMEA, 8D, MASP) e ERP",
+                desc: "Auditoria interna ISO 9001:2015, controle de indicadores fabris e melhoria contínua."
+            }
         ];
 
         let candidaturasHr = [];
@@ -839,7 +935,7 @@
             const selectCand = document.getElementById("cand-role");
             const selectPort = document.getElementById("port-vaga");
             const opcaoBanco = `<option value="Banco de Talentos (Futuras Vagas)">Banco de Talentos — Guardar para Futuras Vagas</option>`;
-            const opcoesHtml = vagasAbertas.map(v => `<option value="${v.titulo}">${v.titulo} (${v.local})</option>`).join("");
+            const opcoesHtml = vagasAbertas.map(v => `<option value="${v.titulo}">${v.titulo} (${v.local} • ${v.modalidade})</option>`).join("");
 
             if (selectCand) selectCand.innerHTML = opcaoBanco + opcoesHtml;
             if (selectPort) selectPort.innerHTML = opcaoBanco + opcoesHtml;
@@ -863,6 +959,7 @@
 
             if (view === "portal") {
                 document.getElementById("view-portal").classList.remove("hidden");
+                renderJobsGrid(vagasAbertas);
             } else if (view === "candidate") {
                 document.getElementById("view-candidate").classList.remove("hidden");
                 loadMyApplications();
@@ -871,7 +968,6 @@
                 document.getElementById("view-hr").classList.remove("hidden");
                 loadHrCandidaturas();
             }
-            window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
         // --- ATUALIZA O TEXTO DO BOTÃO CONFORME O TIPO DE ARQUIVO DO CANDIDATO ---
@@ -1034,46 +1130,110 @@
             document.getElementById("modal-camera-live").classList.add("hidden");
         }
 
-        // --- PORTAL DE VAGAS ---
+        // --- PORTAL DE VAGAS (DETALHADO QUANDO LOGADO, RESUMIDO QUANDO DESLOGADO) ---
+        function badgeModalidadeClass(modalidade) {
+            if (modalidade === "Remoto") return "bg-emerald-100 text-emerald-800 border-emerald-200";
+            if (modalidade === "Híbrido") return "bg-purple-100 text-purple-800 border-purple-200";
+            return "bg-sky-100 text-starplast-navy border-sky-200";
+        }
+
         function renderJobsGrid(lista) {
             const grid = document.getElementById("jobs-grid");
+            const estaLogado = Boolean(candidatoAtual);
+
             if (!lista.length) {
                 grid.innerHTML = `
-                    <div class="col-span-1 md:col-span-3 bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 text-center space-y-3">
+                    <div class="col-span-3 bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-3">
                         <p class="text-sm font-bold text-starplast-navy">Nenhuma vaga específica aberta neste momento.</p>
                         <p class="text-xs text-slate-500">Você ainda pode enviar seu currículo para o nosso Banco de Talentos e ser chamado assim que uma vaga abrir.</p>
-                        <button onclick="candidatarVaga('Banco de Talentos (Futuras Vagas)')" class="px-4 py-2.5 bg-starplast-navy text-white text-xs font-bold rounded-xl">
+                        <button onclick="candidatarVaga('Banco de Talentos (Futuras Vagas)')" class="px-4 py-2 bg-starplast-navy text-white text-xs font-bold rounded-xl">
                             Cadastrar Currículo no Banco de Talentos
                         </button>
                     </div>`;
                 return;
             }
-            grid.innerHTML = lista.map(v => `
-                <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between border-t-4 border-t-starplast-blue">
-                    <div>
-                        <div class="flex flex-wrap justify-between items-start gap-2 mb-2">
-                            <span class="text-[11px] font-bold uppercase tracking-wider text-starplast-blue bg-blue-50 px-2.5 py-0.5 rounded-full">${v.area}</span>
-                            <span class="text-[11px] text-slate-500 font-medium"><i class="fa-solid fa-location-dot text-starplast-orange"></i> ${v.local}</span>
+
+            grid.className = estaLogado
+                ? "grid grid-cols-1 lg:grid-cols-2 gap-6"
+                : "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6";
+
+            grid.innerHTML = lista.map(v => {
+                const blocoRequisitos = estaLogado ? `
+                    <div class="mt-3 mb-4 bg-slate-50 border border-slate-200 rounded-xl p-3.5 space-y-2.5 text-xs">
+                        <div class="flex items-center justify-between border-b border-slate-200 pb-2">
+                            <span class="font-extrabold text-starplast-navy uppercase tracking-wide text-[11px] flex items-center gap-1.5">
+                                <i class="fa-solid fa-clipboard-list text-starplast-orange"></i> Requisitos & Detalhes da Vaga
+                            </span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${badgeModalidadeClass(v.modalidade)}">
+                                <i class="fa-solid fa-building-user mr-1"></i> ${v.modalidade || 'Presencial'}
+                            </span>
                         </div>
-                        <h3 class="text-base font-extrabold text-starplast-navy mb-2">${v.titulo}</h3>
-                        <p class="text-xs text-slate-600 leading-relaxed mb-4">${v.desc}</p>
+
+                        <div class="grid grid-cols-1 gap-2 text-slate-700">
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-graduation-cap text-starplast-blue mt-0.5 w-4 text-center"></i>
+                                <div><strong class="text-starplast-navy">Escolaridade:</strong> ${v.escolaridade || 'Ensino Médio Completo'}</div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-briefcase text-starplast-blue mt-0.5 w-4 text-center"></i>
+                                <div><strong class="text-starplast-navy">Experiência:</strong> ${v.experiencia || 'Desejável vivência na área'}</div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-language text-starplast-blue mt-0.5 w-4 text-center"></i>
+                                <div><strong class="text-starplast-navy">Idiomas:</strong> ${v.idiomas || 'Português nativo'}</div>
+                            </div>
+                            <div class="flex items-start gap-2">
+                                <i class="fa-solid fa-laptop-code text-starplast-blue mt-0.5 w-4 text-center"></i>
+                                <div><strong class="text-starplast-navy">Informática / Ferramentas:</strong> ${v.informatica || 'Conhecimentos básicos de informática'}</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="pt-3 border-t border-slate-100 flex justify-between items-center gap-2">
-                        <span class="text-[11px] font-semibold text-slate-500">${v.tipo}</span>
-                        <button onclick="candidatarVaga('${v.titulo.replace(/'/g, "\\'")}')" class="px-3.5 py-2 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-lg transition">
-                            Candidatar-se
+                ` : `
+                    <div class="mb-4 bg-blue-50/70 border border-blue-200/80 rounded-xl p-2.5 flex items-center justify-between gap-2 text-[11px] text-starplast-navy">
+                        <span class="flex items-center gap-1.5 font-medium">
+                            <i class="fa-solid fa-lock text-starplast-orange"></i>
+                            Faça login para ver escolaridade, experiência, idiomas e informática
+                        </span>
+                        <button type="button" onclick="openCandidateAuthModal()" class="font-extrabold text-starplast-blue underline shrink-0">
+                            Entrar
                         </button>
                     </div>
-                </div>
-            `).join("");
+                `;
+
+                return `
+                    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between border-t-4 border-t-starplast-blue">
+                        <div>
+                            <div class="flex justify-between items-start gap-2 mb-2">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-starplast-blue bg-blue-50 px-2.5 py-0.5 rounded-full">${v.area}</span>
+                                <span class="text-[11px] text-slate-500 font-medium"><i class="fa-solid fa-location-dot text-starplast-orange"></i> ${v.local}</span>
+                            </div>
+                            <h3 class="text-base font-extrabold text-starplast-navy mb-2">${v.titulo}</h3>
+                            <p class="text-xs text-slate-600 leading-relaxed mb-3">${v.desc}</p>
+                            ${blocoRequisitos}
+                        </div>
+                        <div class="pt-3 border-t border-slate-100 flex justify-between items-center">
+                            <span class="text-[11px] font-semibold text-slate-500">${v.tipo} • ${v.modalidade || 'Presencial'}</span>
+                            <button onclick="candidatarVaga('${v.titulo.replace(/'/g, "\\'")}')" class="px-4 py-2 bg-starplast-navy hover:bg-starplast-blue text-white text-xs font-bold rounded-lg transition shadow-sm flex items-center gap-1.5">
+                                <i class="fa-solid fa-paper-plane text-starplast-orange"></i>
+                                <span>Candidatar-se</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
         }
 
         function syncAndFilterJobs(query) {
             const q = query.toLowerCase();
             const filtradas = vagasAbertas.filter(v =>
-                v.titulo.toLowerCase().includes(q) ||
-                v.area.toLowerCase().includes(q) ||
-                v.local.toLowerCase().includes(q)
+                (v.titulo || "").toLowerCase().includes(q) ||
+                (v.area || "").toLowerCase().includes(q) ||
+                (v.local || "").toLowerCase().includes(q) ||
+                (v.modalidade || "").toLowerCase().includes(q) ||
+                (v.escolaridade || "").toLowerCase().includes(q) ||
+                (v.experiencia || "").toLowerCase().includes(q) ||
+                (v.idiomas || "").toLowerCase().includes(q) ||
+                (v.informatica || "").toLowerCase().includes(q)
             );
             renderJobsGrid(filtradas);
         }
@@ -1081,7 +1241,7 @@
         function candidatarVaga(titulo) {
             if (!candidatoAtual) {
                 openCandidateAuthModal();
-                showToast("Entre ou cadastre-se para enviar seu currículo.", "info");
+                showToast("Entre ou cadastre-se para ver todos os requisitos e enviar seu currículo.", "info");
                 return;
             }
             switchView("candidate");
@@ -1148,9 +1308,14 @@
                     document.getElementById("form-logged-user").innerText = candidatoAtual.nome;
                     document.getElementById("cand-name").value = candidatoAtual.nome;
                     document.getElementById("cand-email").value = candidatoAtual.email;
+
+                    document.getElementById("jobs-subtitle-notice").innerText = "Acesso liberado! Confira abaixo todos os requisitos completos de escolaridade, experiência, modelo de trabalho, idiomas e informática.";
+                    document.getElementById("hero-auth-btn-label").innerText = "Acessar Meu Painel & Vagas";
+                    renderJobsGrid(vagasAbertas);
+
                     closeCandidateAuthModal();
                     switchView("candidate");
-                    showToast("Bem-vindo(a), " + candidatoAtual.nome + "!", "success");
+                    showToast("Bem-vindo(a), " + candidatoAtual.nome + "! Requisitos das vagas liberados.", "success");
                 } else {
                     showToast(res.mensagem || "Erro ao autenticar.", "error");
                 }
@@ -1162,6 +1327,9 @@
         function logoutCandidate() {
             candidatoAtual = null;
             document.getElementById("cand-nav-label").innerText = "Entrar (Candidato)";
+            document.getElementById("jobs-subtitle-notice").innerText = "Faça login para visualizar escolaridade, experiência, modelo de trabalho, idiomas e conhecimentos exigidos em cada vaga.";
+            document.getElementById("hero-auth-btn-label").innerText = "Entrar ou Cadastrar Currículo";
+            renderJobsGrid(vagasAbertas);
             switchView("portal");
             showToast("Sessão encerrada.", "info");
         }
@@ -1245,14 +1413,14 @@
             const lista = await resp.json();
             const container = document.getElementById("logged-cand-applications");
             if (!lista.length) {
-                container.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">Você ainda não enviou nenhum currículo. Use o formulário abaixo/ao lado.</p>`;
+                container.innerHTML = `<p class="text-xs text-slate-500 py-6 text-center">Você ainda não enviou nenhum currículo. Use o formulário ao lado.</p>`;
                 return;
             }
             container.innerHTML = lista.map(item => {
                 const st = (item.status || "Em Análise").trim();
                 return `
-                    <div class="p-3.5 sm:p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
-                        <div class="flex flex-wrap justify-between items-center gap-2">
+                    <div class="p-4 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                        <div class="flex justify-between items-center">
                             <span class="font-bold text-sm text-starplast-navy">${item.vaga}</span>
                             <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full ${badgeStatusClass(st)}">
                                 ${labelStatusAmigavel(st)}
@@ -1349,9 +1517,9 @@
                 const btn = document.getElementById(`hr-tab-${nome}`);
                 if (!btn) return;
                 if (nome === aba) {
-                    btn.className = `px-3.5 py-2.5 rounded-t-xl text-xs font-extrabold transition flex items-center gap-2 bg-white text-starplast-navy border-t-2 border-starplast-orange shadow-sm shrink-0 ${nome === 'Todos' ? 'sm:ml-auto' : ''}`;
+                    btn.className = `px-4 py-2.5 rounded-t-xl text-xs font-extrabold transition flex items-center gap-2 bg-white text-starplast-navy border-t-2 border-starplast-orange shadow-sm ${nome === 'Todos' ? 'ml-auto' : ''}`;
                 } else {
-                    btn.className = `px-3.5 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 shrink-0 ${nome === 'Todos' ? 'sm:ml-auto' : ''}`;
+                    btn.className = `px-4 py-2.5 rounded-t-xl text-xs font-bold transition flex items-center gap-2 text-slate-600 hover:bg-white/60 ${nome === 'Todos' ? 'ml-auto' : ''}`;
                 }
             });
 
@@ -1435,10 +1603,29 @@
             }).join("");
         }
 
+        // --- MENSAGENS PRONTAS PARA APROVADOS, REPROVADOS E BANCO DE TALENTOS ---
+        function gerarTextoPadraoDecisao(status, cand) {
+            const primeiroNome = (cand && cand.nome ? cand.nome.split(" ")[0] : "Candidato(a)");
+            const vagaNome = (cand && cand.vaga ? cand.vaga : "nossa oportunidade");
+
+            if (status === "Aprovado") {
+                return `Olá, ${primeiroNome}! Parabéns! Seu perfil foi APROVADO na triagem do RH da STARPLAST para a vaga de ${vagaNome}. Nossa equipe entrará em contato em breve pelo seu telefone/WhatsApp cadastrado para agendar a próxima etapa.`;
+            }
+            if (status === "Reprovado") {
+                return `Olá, ${primeiroNome}. Agradecemos muito o seu interesse em fazer parte da STARPLAST e o tempo dedicado ao processo para ${vagaNome}. Neste momento, optamos por seguir com outros perfis mais aderentes aos requisitos atuais da posição. Desejamos sucesso em sua trajetória profissional!`;
+            }
+            return `Olá, ${primeiroNome}! Recebemos seu currículo com sucesso. Guardamos o seu perfil em nosso Banco de Talentos da STARPLAST para futuras oportunidades compatíveis com a sua experiência.`;
+        }
+
+        function preencherMensagemPadraoRh(status) {
+            const cand = candidaturasHr.find(c => Number(c.id) === Number(candidatoSelecionadoId));
+            document.getElementById("det-msg-rh").value = gerarTextoPadraoDecisao(status, cand);
+        }
+
         async function moverRapidoParaBanco(id) {
             const cand = candidaturasHr.find(c => Number(c.id) === Number(id));
             if (!cand) return;
-            const msgPadrao = cand.mensagem_rh || "Seu currículo foi guardado em nosso Banco de Talentos para futuras oportunidades na STARPLAST.";
+            const msgPadrao = cand.mensagem_rh || gerarTextoPadraoDecisao("Banco de Talentos", cand);
 
             const resp = await fetch(`/api/rh/candidaturas/${id}/decisao`, {
                 method: "POST",
@@ -1509,22 +1696,22 @@
                     if (isPdf) {
                         return `
                             <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                                <div class="px-3.5 py-2.5 flex justify-between items-center gap-2 text-xs bg-slate-50 border-b border-slate-200">
-                                    <span class="font-bold text-starplast-navy flex items-center gap-1.5 truncate">
-                                        <i class="fa-solid fa-file-pdf text-red-600 shrink-0"></i> <span class="truncate">${nomeArq}</span>
+                                <div class="px-3.5 py-2.5 flex justify-between items-center text-xs bg-slate-50 border-b border-slate-200">
+                                    <span class="font-bold text-starplast-navy flex items-center gap-1.5">
+                                        <i class="fa-solid fa-file-pdf text-red-600"></i> ${nomeArq}
                                     </span>
-                                    <a href="${url}" target="_blank" class="px-3 py-1 bg-starplast-blue text-white rounded-lg text-[11px] font-bold hover:bg-sky-700 transition shrink-0">
+                                    <a href="${url}" target="_blank" class="px-3 py-1 bg-starplast-blue text-white rounded-lg text-[11px] font-bold hover:bg-sky-700 transition">
                                         Abrir PDF em Tela Cheia
                                     </a>
                                 </div>
-                                <iframe src="${url}" class="w-full h-72 sm:h-96 border-0 bg-slate-800"></iframe>
+                                <iframe src="${url}" class="w-full h-96 border-0 bg-slate-800"></iframe>
                             </div>
                         `;
                     } else {
                         return `
-                            <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between gap-2 shadow-sm">
+                            <div class="bg-white rounded-xl border border-slate-200 p-4 flex items-center justify-between shadow-sm">
                                 <span class="text-xs font-bold text-starplast-navy truncate">${nomeArq}</span>
-                                <a href="${url}" target="_blank" class="px-3 py-1.5 bg-starplast-blue text-white rounded-lg text-xs font-bold shrink-0">
+                                <a href="${url}" target="_blank" class="px-3 py-1.5 bg-starplast-blue text-white rounded-lg text-xs font-bold">
                                     Abrir Arquivo
                                 </a>
                             </div>
@@ -1538,7 +1725,12 @@
 
         async function enviarDecisaoRh(status) {
             if (!candidatoSelecionadoId) return;
-            const mensagem = document.getElementById("det-msg-rh").value;
+            const cand = candidaturasHr.find(c => Number(c.id) === Number(candidatoSelecionadoId));
+            let mensagem = document.getElementById("det-msg-rh").value.trim();
+
+            if (!mensagem) {
+                mensagem = gerarTextoPadraoDecisao(status, cand);
+            }
 
             try {
                 const resp = await fetch(`/api/rh/candidaturas/${candidatoSelecionadoId}/decisao`, {
@@ -1579,18 +1771,19 @@
             }
 
             strip.innerHTML = vagasAbertas.map(v => `
-                <div class="min-w-[240px] max-w-[260px] bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between gap-2 hover:border-starplast-blue transition shrink-0">
+                <div class="min-w-[260px] max-w-[280px] bg-slate-50 border border-slate-200 rounded-xl p-3.5 flex flex-col justify-between gap-2 hover:border-starplast-blue transition">
                     <div>
                         <div class="flex justify-between items-start gap-2 mb-1">
-                            <span class="text-[10px] font-bold text-starplast-orange uppercase">${v.local}</span>
+                            <span class="text-[10px] font-bold text-starplast-orange uppercase">${v.local} • ${v.modalidade || 'Presencial'}</span>
                             <button type="button" onclick="excluirVagaRh(${v.id})" title="Excluir vaga" class="text-slate-400 hover:text-red-600 transition px-1">
                                 <i class="fa-solid fa-trash-can text-xs"></i>
                             </button>
                         </div>
                         <div class="text-xs font-extrabold text-starplast-navy leading-snug line-clamp-2">${v.titulo}</div>
                     </div>
-                    <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-500">
+                    <div class="pt-1.5 border-t border-slate-200/80 text-[11px] text-slate-500 flex justify-between">
                         <span>${v.area}</span>
+                        <span class="font-semibold text-starplast-blue">${v.escolaridade ? v.escolaridade.split(' ')[0] + ' ' + (v.escolaridade.split(' ')[1] || '') : ''}</span>
                     </div>
                 </div>
             `).join("");
@@ -1618,12 +1811,17 @@
                 titulo: document.getElementById("new-job-title").value,
                 local: document.getElementById("new-job-loc").value,
                 area: document.getElementById("new-job-dept").value,
-                tipo: "CLT • Presencial",
+                tipo: "CLT",
+                modalidade: document.getElementById("new-job-modalidade").value,
+                escolaridade: document.getElementById("new-job-escolaridade").value,
+                experiencia: document.getElementById("new-job-experiencia").value,
+                idiomas: document.getElementById("new-job-idiomas").value,
+                informatica: document.getElementById("new-job-informatica").value,
                 desc: document.getElementById("new-job-desc").value
             });
             sincronizarTodasAsVagas();
             document.getElementById("modal-new-job").classList.add("hidden");
-            showToast("Nova vaga publicada no portal!", "success");
+            showToast("Nova vaga com requisitos publicada no portal!", "success");
         }
 
         // --- PORTARIA ---
@@ -1688,22 +1886,40 @@
             }
         }
 
-        // --- CHATBOT INTERATIVO (CANDIDATO E RH) ---
+        // --- CHATBOT INTELIGENTE E SEGURO (CANDIDATO E RH) ---
+        function enviarPerguntaRapida(pergunta) {
+            const input = document.getElementById("chatbot-input");
+            input.value = pergunta;
+            document.getElementById("chatbot-send-btn").click();
+        }
+
         function abrirChatbotComPerfil(perfil) {
             perfilChatbotAtual = perfil;
             const drawer = document.getElementById("chatbot-drawer");
             const title = document.getElementById("chatbot-title");
             const sub = document.getElementById("chatbot-subtitle");
             const msgs = document.getElementById("chatbot-messages");
+            const chips = document.getElementById("chatbot-quick-chips");
 
             if (perfil === "rh") {
                 title.innerText = "Chatbot Analítico RH";
                 sub.innerText = "Triagem de currículos & vagas";
-                msgs.innerHTML = `<div class="bg-white border border-slate-200 p-3 rounded-xl text-slate-700">Olá! Posso resumir os currículos recebidos, indicar os maiores scores ou sugerir perguntas técnicas. O que deseja consultar?</div>`;
+                msgs.innerHTML = `<div class="bg-white border border-slate-200 p-2.5 rounded-xl text-slate-700">Olá! Posso resumir os currículos recebidos, indicar os maiores scores ou sugerir perguntas de entrevista. O que deseja consultar?</div>`;
+                chips.innerHTML = `
+                    <button type="button" onclick="enviarPerguntaRapida('Quais candidatos têm maior score?')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Maiores Scores</button>
+                    <button type="button" onclick="enviarPerguntaRapida('Resuma os candidatos em análise')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Resumo Triagem</button>
+                    <button type="button" onclick="enviarPerguntaRapida('Quais vagas estão abertas?')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Vagas Ativas</button>
+                `;
             } else {
                 title.innerText = "Chatbot de Dúvidas — Candidato";
-                sub.innerText = "Vagas, plantas SP/BA e envio de currículo";
-                msgs.innerHTML = `<div class="bg-white border border-slate-200 p-3 rounded-xl text-slate-700">Olá! Tire suas dúvidas sobre nossas vagas abertas, Banco de Talentos ou como enviar seu currículo em PDF ou foto.</div>`;
+                sub.innerText = "Vagas, requisitos, plantas SP/BA e envio";
+                msgs.innerHTML = `<div class="bg-white border border-slate-200 p-2.5 rounded-xl text-slate-700">Olá! Sou o assistente da STARPLAST. Pergunte sobre vagas abertas, requisitos, envio de currículo em PDF ou foto, ou clique em uma opção abaixo:</div>`;
+                chips.innerHTML = `
+                    <button type="button" onclick="enviarPerguntaRapida('Quais vagas estão abertas?')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Vagas Abertas</button>
+                    <button type="button" onclick="enviarPerguntaRapida('Como enviar foto do currículo?')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Enviar Foto/PDF</button>
+                    <button type="button" onclick="enviarPerguntaRapida('Onde ficam as fábricas?')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Unidades SP/BA</button>
+                    <button type="button" onclick="enviarPerguntaRapida('Como funciona o Banco de Talentos?')" class="shrink-0 px-2.5 py-1 bg-white border border-slate-300 rounded-full text-[10px] font-bold text-starplast-navy hover:bg-blue-50">Banco de Talentos</button>
+                `;
             }
 
             drawer.classList.remove("hidden");
@@ -1731,12 +1947,26 @@
             const texto = input.value.trim();
             if (!texto) return;
 
-            msgs.innerHTML += `<div class="bg-starplast-navy text-white p-3 rounded-xl ml-8 text-right break-words">${texto}</div>`;
+            msgs.innerHTML += `<div class="bg-starplast-navy text-white p-2.5 rounded-xl ml-8 text-right">${texto}</div>`;
             input.value = "";
-            btn.disabled = true;
 
+            const tLower = texto.toLowerCase();
+            if (perfilChatbotAtual !== "rh" && (
+                tLower.includes("acesso ao rh") || tLower.includes("acesso rh") ||
+                tLower.includes("senha do rh") || tLower.includes("senha rh") ||
+                tLower.includes("login do rh") || tLower.includes("login rh") ||
+                tLower.includes("entrar no rh") || tLower.includes("painel rh") ||
+                tLower.includes("área restrita") || tLower.includes("area restrita") ||
+                tLower.includes("credencial")
+            )) {
+                msgs.innerHTML += `<div class="bg-white border border-amber-300 p-2.5 rounded-xl mr-8 text-slate-800 font-medium">🔒 O acesso ao Painel RH é restrito somente para quem tem acesso autorizado.</div>`;
+                msgs.scrollTop = msgs.scrollHeight;
+                return;
+            }
+
+            btn.disabled = true;
             const loadingId = "bot-load-" + Date.now();
-            msgs.innerHTML += `<div id="${loadingId}" class="bg-white border border-slate-200 p-3 rounded-xl mr-8 text-slate-400 italic">Pensando...</div>`;
+            msgs.innerHTML += `<div id="${loadingId}" class="bg-white border border-slate-200 p-2.5 rounded-xl mr-8 text-slate-400 italic">Analisando...</div>`;
             msgs.scrollTop = msgs.scrollHeight;
 
             try {
@@ -1753,7 +1983,7 @@
                 const loadEl = document.getElementById(loadingId);
                 if (loadEl) loadEl.remove();
 
-                msgs.innerHTML += `<div class="bg-white border border-slate-200 p-3 rounded-xl mr-8 text-slate-700 whitespace-pre-line break-words">${data.resposta || "Não consegui responder agora."}</div>`;
+                msgs.innerHTML += `<div class="bg-white border border-slate-200 p-2.5 rounded-xl mr-8 text-slate-700 whitespace-pre-line">${data.resposta || "Não consegui responder agora."}</div>`;
             } catch (err) {
                 const loadEl = document.getElementById(loadingId);
                 if (loadEl) loadEl.innerText = "Erro de conexão com o servidor local.";
