@@ -1625,7 +1625,7 @@
         async function moverRapidoParaBanco(id) {
             const cand = candidaturasHr.find(c => Number(c.id) === Number(id));
             if (!cand) return;
-            const msgPadrao = cand.mensagem_rh || gerarTextoPadraoDecisao("Banco de Talentos", cand);
+            const msgPadrao = gerarTextoPadraoDecisao("Banco de Talentos", cand);
 
             const resp = await fetch(`/api/rh/candidaturas/${id}/decisao`, {
                 method: "POST",
@@ -1650,7 +1650,10 @@
             candidatoSelecionadoId = cand.id;
             document.getElementById("det-nome").innerText = cand.nome;
             document.getElementById("det-info").innerText = `${cand.vaga} • ${cand.email} • ${cand.telefone || ''}`;
-            document.getElementById("det-msg-rh").value = cand.mensagem_rh || "";
+
+            const campoMsg = document.getElementById("det-msg-rh");
+            campoMsg.dataset.statusOriginal = (cand.status || "Em Análise").trim();
+            campoMsg.value = cand.mensagem_rh || "";
 
             let textoBruto = cand.texto_extraido_pdf || "";
             let analise = {
@@ -1723,20 +1726,23 @@
             document.getElementById("modal-cand-detail").classList.remove("hidden");
         }
 
-        async function enviarDecisaoRh(status) {
+        async function enviarDecisaoRh(novoStatus) {
             if (!candidatoSelecionadoId) return;
             const cand = candidaturasHr.find(c => Number(c.id) === Number(candidatoSelecionadoId));
-            let mensagem = document.getElementById("det-msg-rh").value.trim();
+            const campoMsg = document.getElementById("det-msg-rh");
+            const statusAnterior = campoMsg.dataset.statusOriginal || "";
+            let mensagem = campoMsg.value.trim();
 
-            if (!mensagem) {
-                mensagem = gerarTextoPadraoDecisao(status, cand);
+            const eraTextoPadraoAnterior = statusAnterior && mensagem === gerarTextoPadraoDecisao(statusAnterior, cand);
+            if (!mensagem || (statusAnterior !== novoStatus && eraTextoPadraoAnterior)) {
+                mensagem = gerarTextoPadraoDecisao(novoStatus, cand);
             }
 
             try {
                 const resp = await fetch(`/api/rh/candidaturas/${candidatoSelecionadoId}/decisao`, {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({ status, mensagem })
+                    body: JSON.stringify({ status: novoStatus, mensagem })
                 });
                 const res = await resp.json();
 
@@ -1745,16 +1751,18 @@
                     return;
                 }
 
-                const idx = candidaturasHr.findIndex(c => Number(c.id) === Number(candidatoSelecionadoId));
-                if (idx !== -1) {
-                    candidaturasHr[idx].status = status;
-                    candidaturasHr[idx].mensagem_rh = mensagem;
+                if (cand) {
+                    cand.status = novoStatus;
+                    cand.mensagem_rh = mensagem;
                 }
 
                 document.getElementById("modal-cand-detail").classList.add("hidden");
+
+                abaRhAtual = novoStatus;
                 await loadHrCandidaturas();
-                selecionarAbaRh(status);
-                showToast(`Candidato movido para: ${labelStatusAmigavel(status)}!`, "success");
+                selecionarAbaRh(novoStatus);
+
+                showToast(`Candidato movido para: ${labelStatusAmigavel(novoStatus)}!`, "success");
             } catch (err) {
                 showToast("Erro de comunicação ao atualizar status.", "error");
             }
